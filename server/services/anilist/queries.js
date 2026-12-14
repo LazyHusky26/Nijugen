@@ -1,0 +1,41 @@
+// Fields every anime card needs
+const CARD_FIELDS = `
+  id
+  title { romaji english native }
+  coverImage { large extraLarge color }
+  format
+  episodes
+  averageScore
+  seasonYear
+`;
+
+// One flexible list query: trending, popular, seasonal and search all use it
+export const LIST_QUERY = `
+  query ($page: Int, $perPage: Int, $sort: [MediaSort], $search: String,
+         $genre: String, $format: MediaFormat, $season: MediaSeason, $seasonYear: Int) {
+    Page(page: $page, perPage: $perPage) {
+      pageInfo { currentPage hasNextPage }
+      media(type: ANIME, isAdult: false, sort: $sort, search: $search,
+            genre: $genre, format: $format, season: $season, seasonYear: $seasonYear) {
+        ${CARD_FIELDS}
+      }
+    }
+  }
+`;
+
+export const DETAIL_QUERY = `
+  query ($id: Int) {
+    Media(id: $id, type: ANIME) {
+      ${CARD_FIELDS}
+      bannerImage
+      description(asHtml: false)
+      synonyms
+      status
+      season
+      duration
+      genres
+      studios(isMain: true) { nodes { name } }
+      nextAiringEpisode { episode airingAt }
+    }
+  }
+`;

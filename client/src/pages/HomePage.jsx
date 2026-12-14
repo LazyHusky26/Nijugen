@@ -1,10 +1,11 @@
-import ServerStatus from "../components/ServerStatus.jsx";
+import AnimeRow from "../components/anime/AnimeRow.jsx";
 
 export default function HomePage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-2">
-      <h1 className="text-4xl font-bold text-accent">Nijugen</h1>
-      <ServerStatus />
-    </main>
+    <>
+      <AnimeRow title="Trending Now" list="trending" />
+      <AnimeRow title="Popular This Season" list="season" />
+      <AnimeRow title="All-Time Popular" list="popular" />
+    </>
   );
 }

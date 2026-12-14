@@ -1,16 +1,24 @@
 import { join } from "node:path";
 import { env } from "./config/env.js";
-import { routes } from "./routes/index.js";
+import { matchRoute } from "./routes/index.js";
 
 const distDir = join(import.meta.dir, "..", "client", "dist");
 
 const server = Bun.serve({
   port: env.port,
   async fetch(req) {
-    const { pathname } = new URL(req.url);
+    const url = new URL(req.url);
+    const { pathname } = url;
 
-    const handler = routes[pathname];
-    if (handler) return handler(req);
+    const route = matchRoute(req.method, pathname);
+    if (route) {
+      try {
+        return await route.handler(req, { params: route.params, query: url.searchParams });
+      } catch (err) {
+        if (!err.status) console.error(err);
+        return Response.json({ error: err.message }, { status: err.status ?? 500 });
+      }
+    }
     if (pathname.startsWith("/api/")) {
       return Response.json({ error: "Not found" }, { status: 404 });
     }
