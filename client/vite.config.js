@@ -8,6 +8,6 @@ export default defineConfig({
   server: {
     port: 5173,
     // In dev, forward /api calls to the Bun server
-    proxy: { "/api": "http://localhost:3001" },
+    proxy: { "/api": "http://127.0.0.1:3001" },
   },
 });
