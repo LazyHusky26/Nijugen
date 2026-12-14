@@ -38,6 +38,15 @@ export async function createProfile({ name, color }) {
   return profile;
 }
 
+// Merges `patch` into the saved profile (used for things like the active theme)
+export async function updateProfile(id, patch) {
+  const profile = await getProfile(id);
+  if (!profile) throw new HttpError(404, "Profile not found");
+  const next = { ...profile, ...patch, id };
+  await writeJson(profileFile(id), next);
+  return next;
+}
+
 export async function deleteProfile(id) {
   assertValidId(id);
   await removeDir(dataPath("profiles", id));

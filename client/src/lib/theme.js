@@ -5,7 +5,10 @@ export const FONT_STACKS = {
   rounded: 'ui-rounded, Nunito, "Segoe UI", system-ui, sans-serif',
 };
 
-const VARS = ["--nj-bg", "--nj-surface", "--nj-text", "--nj-muted", "--nj-accent", "--nj-radius", "--nj-font", "--nj-bg-image"];
+const VAR_NAMES = [
+  "--nj-bg", "--nj-surface", "--nj-text", "--nj-muted", "--nj-accent",
+  "--nj-radius", "--nj-font", "--nj-bg-image", "--nj-bg-blur", "--nj-bg-pos",
+];
 
 function hexToRgba(hex, alpha) {
   const n = parseInt(hex.slice(1), 16);
@@ -22,10 +25,9 @@ export function buildBackground({ background: bg, colors }) {
   return "none";
 }
 
-// Setting these CSS variables on <html> restyles the whole site instantly
-export function applyThemeToDom(theme) {
-  const style = document.documentElement.style;
-  const values = {
+// A theme as CSS variables; used on <html> for the real site and on a <div> for previews
+export function themeVars(theme) {
+  return {
     "--nj-bg": theme.colors.bg,
     "--nj-surface": theme.colors.surface,
     "--nj-text": theme.colors.text,
@@ -34,10 +36,25 @@ export function applyThemeToDom(theme) {
     "--nj-radius": `${theme.radius}px`,
     "--nj-font": FONT_STACKS[theme.font],
     "--nj-bg-image": buildBackground(theme),
+    "--nj-bg-blur": `${theme.background.blur ?? 0}px`,
+    "--nj-bg-pos": theme.background.position ?? "center",
   };
-  for (const [name, value] of Object.entries(values)) style.setProperty(name, value);
+}
+
+let fadeTimer;
+
+export function applyThemeToDom(theme) {
+  const root = document.documentElement;
+  // Replacing a theme that's already showing fades the change in; the first load just appears
+  if (root.style.getPropertyValue("--nj-bg")) {
+    root.classList.add("theme-fading");
+    clearTimeout(fadeTimer);
+    fadeTimer = setTimeout(() => root.classList.remove("theme-fading"), 400);
+  }
+  const style = root.style;
+  for (const [name, value] of Object.entries(themeVars(theme))) style.setProperty(name, value);
 }
 
 export function clearThemeFromDom() {
-  VARS.forEach((name) => document.documentElement.style.removeProperty(name));
+  VAR_NAMES.forEach((name) => document.documentElement.style.removeProperty(name));
 }

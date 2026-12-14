@@ -10,6 +10,8 @@
   --nj-radius: 8px;
   --nj-font: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
   --nj-bg-image: none;
+  --nj-bg-blur: 0px;
+  --nj-bg-pos: center;
 }
 
 /* Lets Tailwind classes like bg-bg, text-accent, rounded-lg and font-sans use the variables */
@@ -27,8 +29,57 @@
 
 body {
   background-color: var(--nj-bg);
+  color: var(--nj-text);
+}
+
+/* The background image/gradient sits on its own fixed layer so it can be blurred without blurring the content */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
   background-image: var(--nj-bg-image);
   background-size: cover;
-  background-attachment: fixed;
-  color: var(--nj-text);
+  background-position: var(--nj-bg-pos);
+  filter: blur(var(--nj-bg-blur));
+  transform: scale(1.05);
+}
+
+/* Motion: short, tied to an action (open, close, apply, save); nothing loops or reacts to scrolling */
+@keyframes nj-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes nj-pop { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes nj-pop-out { to { opacity: 0; transform: translateY(6px) scale(0.98); } }
+@keyframes nj-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nj-fade-out { to { opacity: 0; } }
+@keyframes nj-slide-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+@keyframes nj-slide-out { to { opacity: 0; transform: translateX(16px); } }
+@keyframes nj-drain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+.nj-enter { animation: nj-rise 0.22s ease-out; }
+.nj-slide-up { animation: nj-rise 0.25s ease-out; }
+.nj-toast-in { animation: nj-slide-in 0.2s ease-out; }
+.nj-toast-out { animation: nj-slide-out 0.16s ease-in forwards; }
+.nj-drain { animation: nj-drain linear forwards; }
+
+.nj-modal[open] { animation: nj-pop 0.18s ease-out; }
+.nj-modal[open]::backdrop { animation: nj-fade 0.18s ease-out; }
+.nj-modal[data-closing] { animation: nj-pop-out 0.15s ease-in forwards; }
+.nj-modal[data-closing]::backdrop { animation: nj-fade-out 0.15s ease-in forwards; }
+
+/* The preview's colors glide while you edit */
+.nj-preview, .nj-preview * {
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, border-radius 0.2s;
+}
+
+/* Added for a moment when a theme is applied, so the whole site cross-fades */
+.theme-fading, .theme-fading *, .theme-fading *::before {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, border-radius 0.3s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

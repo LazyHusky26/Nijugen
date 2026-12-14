@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ProfileProvider } from "./context/ProfileContext.jsx";
+import { ToastProvider } from "./context/ToastContext.jsx";
 import { ThemeProvider } from "./context/ThemeContext.jsx";
 import { useProfile } from "./hooks/useProfile.js";
 import Layout from "./components/layout/Layout.jsx";
@@ -7,7 +8,7 @@ import Loading from "./components/ui/Loading.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import SearchPage from "./pages/SearchPage.jsx";
 import AnimeDetailPage from "./pages/AnimeDetailPage.jsx";
-import ThemeEditorPage from "./pages/ThemeEditorPage.jsx";
+import ThemesPage from "./pages/ThemesPage.jsx";
 import ProfilePickerPage from "./pages/ProfilePickerPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 
@@ -24,7 +25,7 @@ function ProfileGate() {
           <Route path="/" element={<HomePage />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="/anime/:id" element={<AnimeDetailPage />} />
-          <Route path="/theme" element={<ThemeEditorPage />} />
+          <Route path="/theme" element={<ThemesPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
@@ -34,10 +35,12 @@ function ProfileGate() {
 
 export default function App() {
   return (
-    <ProfileProvider>
-      <BrowserRouter>
-        <ProfileGate />
-      </BrowserRouter>
-    </ProfileProvider>
+    <ToastProvider>
+      <ProfileProvider>
+        <BrowserRouter>
+          <ProfileGate />
+        </BrowserRouter>
+      </ProfileProvider>
+    </ToastProvider>
   );
 }

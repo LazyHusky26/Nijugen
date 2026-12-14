@@ -16,16 +16,19 @@ export const matchRoute = createRouter([
   { path: "/api/profiles", handler: profiles.list },
   { method: "POST", path: "/api/profiles", handler: profiles.create },
   { method: "DELETE", path: "/api/profiles/:id", handler: profiles.remove },
-  { path: "/api/profiles/:id/theme", handler: themes.getForProfile },
-  { method: "PUT", path: "/api/profiles/:id/theme", handler: themes.saveForProfile },
+  { path: "/api/profiles/:id/theme", handler: themes.getActive },
+  { method: "PUT", path: "/api/profiles/:id/theme", handler: themes.setActive },
 
   { path: "/api/settings", handler: settings.get },
   { method: "PUT", path: "/api/settings", handler: settings.update },
 
-  { path: "/api/themes", handler: themes.listAll },
+  { path: "/api/themes", handler: themes.list },
   { method: "POST", path: "/api/themes", handler: themes.create },
   { method: "POST", path: "/api/themes/validate", handler: themes.validate },
+  { method: "POST", path: "/api/themes/import", handler: themes.importOne },
+  { method: "PUT", path: "/api/themes/:id", handler: themes.update },
   { method: "DELETE", path: "/api/themes/:id", handler: themes.remove },
+  { path: "/api/themes/:id/export", handler: themes.exportOne },
 
   { method: "POST", path: "/api/uploads", handler: uploads.create },
   { path: "/api/uploads/:file", handler: uploads.serve },

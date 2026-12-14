@@ -22,6 +22,10 @@ export async function writeJson(path, data) {
   await rename(tmp, path);
 }
 
+export function removeFile(path) {
+  return rm(path, { force: true });
+}
+
 export function removeDir(path) {
   return rm(path, { recursive: true, force: true });
 }

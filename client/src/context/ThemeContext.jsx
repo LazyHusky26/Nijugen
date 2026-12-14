@@ -5,33 +5,30 @@ import Loading from "../components/ui/Loading.jsx";
 
 export const ThemeContext = createContext(null);
 
-// Loads this profile's saved theme and applies it; `applyTheme` is for live previews
+// Applies this profile's active theme to the whole site
 export function ThemeProvider({ profileId, children }) {
-  const [savedTheme, setSavedTheme] = useState(null);
+  const [active, setActive] = useState(null);
+  const path = `/profiles/${profileId}/theme`;
+
+  const load = useCallback(async (request) => {
+    const result = await request;
+    setActive(result);
+    applyThemeToDom(result.theme);
+  }, []);
 
   useEffect(() => {
-    api(`/profiles/${profileId}/theme`).then((theme) => {
-      setSavedTheme(theme);
-      applyThemeToDom(theme);
-    });
+    load(api(path));
     // Switching profiles removes this profile's look
     return clearThemeFromDom;
-  }, [profileId]);
+  }, [path, load]);
 
-  const saveTheme = useCallback(
-    async (theme) => {
-      const saved = await api(`/profiles/${profileId}/theme`, { method: "PUT", body: theme });
-      setSavedTheme(saved);
-      applyThemeToDom(saved);
-      return saved;
-    },
-    [profileId],
-  );
+  const setActiveTheme = useCallback((themeId) => load(api(path, { method: "PUT", body: { themeId } })), [path, load]);
+  const reload = useCallback(() => load(api(path)), [path, load]);
 
-  if (!savedTheme) return <Loading />;
+  if (!active) return <Loading />;
 
   return (
-    <ThemeContext.Provider value={{ savedTheme, saveTheme, applyTheme: applyThemeToDom }}>
+    <ThemeContext.Provider value={{ themeId: active.themeId, theme: active.theme, setActiveTheme, reload }}>
       {children}
     </ThemeContext.Provider>
   );
