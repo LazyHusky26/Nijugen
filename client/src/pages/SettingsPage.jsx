@@ -14,7 +14,7 @@ export default function SettingsPage() {
   const update = (patch) => updatePreferences(patch).catch((err) => toast(err.message, "error"));
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-5">
+    <div className="mx-auto flex max-w-3xl flex-col gap-5 2xl:max-w-4xl">
       <div className="mb-1">
         <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
         <p className="mt-1 text-sm text-muted">These are saved for this profile only.</p>

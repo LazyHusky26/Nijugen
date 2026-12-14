@@ -1,4 +1,4 @@
-import { displayTitle, titleCase } from "../../lib/anime.js";
+import { displayTitle, formatScore, titleCase } from "../../lib/anime.js";
 import BrandMark from "../brand/BrandMark.jsx";
 import Wordmark from "../brand/Wordmark.jsx";
 
@@ -51,7 +51,7 @@ export default function PreviewHome({ covers, brand }) {
           </p>
           <h4 className="line-clamp-2 text-lg font-bold leading-tight tracking-tight">{displayTitle(lead.title)}</h4>
           <p className="text-[10px] text-text/75">
-            {[lead.averageScore && `★ ${lead.averageScore}%`, titleCase(lead.format), lead.episodes && `${lead.episodes} eps`].filter(Boolean).join(" · ")}
+            {[lead.averageScore && `★ ${formatScore(lead.averageScore)}`, titleCase(lead.format), lead.episodes && `${lead.episodes} eps`].filter(Boolean).join(" · ")}
           </p>
           <div className="mt-1 flex gap-2">
             <span className="rounded-md bg-accent px-3 py-1 text-[10px] font-semibold text-white shadow-lg shadow-accent/25">View details</span>
@@ -71,7 +71,7 @@ export default function PreviewHome({ covers, brand }) {
               <div className="relative aspect-[2/3] overflow-hidden rounded-md bg-surface ring-1 ring-text/10">
                 <Cover anime={anime} className="h-full w-full" />
                 <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
-                {anime.averageScore && <span className="absolute bottom-1 left-1 text-[9px] font-semibold text-white">★ {anime.averageScore}%</span>}
+                {anime.averageScore && <span className="absolute bottom-1 left-1 text-[9px] font-semibold text-white">★ {formatScore(anime.averageScore)}</span>}
                 {i === 0 && <span className="absolute right-1 top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-accent text-[9px] text-white">✓</span>}
               </div>
               <p className="mt-1 truncate text-[10px] font-medium">{displayTitle(anime.title)}</p>

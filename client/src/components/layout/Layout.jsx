@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { useTheme } from "../../hooks/useTheme.js";
 import { usePreferences } from "../../hooks/usePreferences.js";
 import BackgroundEffects from "../effects/BackgroundEffects.jsx";
+import { PAGE_WIDTH } from "../../lib/styles.js";
 import Footer from "./Footer.jsx";
 import Navbar from "./Navbar.jsx";
 
@@ -29,7 +30,7 @@ export default function Layout() {
       )}
       <Navbar />
       {/* Keyed by path so each new page eases in */}
-      <main key={pathname} className="nj-enter mx-auto max-w-7xl px-4 py-8">
+      <main key={pathname} className={`nj-enter mx-auto ${PAGE_WIDTH} px-4 py-8`}>
         <Outlet />
       </main>
       <Footer />

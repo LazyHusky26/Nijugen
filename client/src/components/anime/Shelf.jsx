@@ -37,7 +37,7 @@ export default function Shelf({ children }) {
     <div className="group/shelf relative -mx-4">
       <div ref={track} onScroll={update} className="nj-no-scrollbar flex snap-x gap-4 overflow-x-auto px-4 pb-2 pt-1">
         {Children.map(children, (child) => (
-          <div className="w-36 flex-none snap-start sm:w-40 lg:w-44">{child}</div>
+          <div className="w-36 flex-none snap-start sm:w-40 lg:w-44 2xl:w-48 min-[1920px]:w-52">{child}</div>
         ))}
       </div>
       {arrow(-1, edge.start)}

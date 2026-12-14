@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useDebounced } from "../../hooks/useDebounced.js";
 import { useDismiss } from "../../hooks/useDismiss.js";
 import { useFetch } from "../../hooks/useFetch.js";
-import { displayTitle, titleCase } from "../../lib/anime.js";
+import { displayTitle, formatScore, titleCase } from "../../lib/anime.js";
 import Icon from "../ui/Icon.jsx";
 
 // Search with suggestions as you type. "/" focuses it, arrows pick a suggestion, Enter opens it (or all results)
@@ -110,7 +110,7 @@ export default function SearchBox() {
               <span className="min-w-0">
                 <span className="block truncate text-sm font-medium">{displayTitle(anime.title)}</span>
                 <span className="block truncate text-xs text-muted">
-                  {[titleCase(anime.format), anime.seasonYear, anime.averageScore && `${anime.averageScore}%`].filter(Boolean).join(" · ")}
+                  {[titleCase(anime.format), anime.seasonYear, anime.averageScore && `★ ${formatScore(anime.averageScore)}`].filter(Boolean).join(" · ")}
                 </span>
               </span>
             </Link>

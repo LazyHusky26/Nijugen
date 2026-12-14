@@ -2,7 +2,7 @@
 export default function AnimeInfo({ facts }) {
   const shown = facts.filter(([, value]) => value);
   return (
-    <dl className="nj-glass grid grid-cols-2 gap-x-6 gap-y-4 rounded-xl p-4 sm:grid-cols-3 lg:grid-cols-4">
+    <dl className="nj-glass grid grid-cols-2 gap-x-6 gap-y-4 rounded-xl p-4 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">
       {shown.map(([label, value]) => (
         <div key={label}>
           <dt className="text-xs uppercase tracking-wider text-muted">{label}</dt>

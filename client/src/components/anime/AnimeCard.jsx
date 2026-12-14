@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useLibrary } from "../../hooks/useLibrary.js";
 import { useToast } from "../../hooks/useToast.js";
-import { displayTitle, titleCase } from "../../lib/anime.js";
+import { displayTitle, formatScore, titleCase } from "../../lib/anime.js";
 import Icon from "../ui/Icon.jsx";
 
 // `note` is a small label on the cover (e.g. "Sequel"). The round button saves to My List without opening the page
@@ -27,7 +27,7 @@ export default function AnimeCard({ anime, note }) {
           {anime.averageScore && (
             <span className="absolute bottom-2 left-2 flex items-center gap-1 text-xs font-semibold text-white">
               <Icon name="star" size={12} filled className="text-amber-300" />
-              {anime.averageScore}%
+              {formatScore(anime.averageScore)}
             </span>
           )}
         </div>

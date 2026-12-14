@@ -37,3 +37,8 @@ export function timeUntil(seconds) {
 export function sizeByLength(text, tiers) {
   return tiers.find(([max]) => text.length <= max)[1];
 }
+
+// AniList scores are 0-100; we show them out of 10 with one decimal ("80" -> "8.0")
+export function formatScore(score) {
+  return (score / 10).toFixed(1);
+}

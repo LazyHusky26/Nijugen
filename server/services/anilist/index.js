@@ -1,5 +1,5 @@
 import { anilistRequest } from "./client.js";
-import { LIST_QUERY, DETAIL_QUERY, FEATURED_QUERY } from "./queries.js";
+import { LIST_QUERY, DETAIL_QUERY, FEATURED_QUERY, GENRES_QUERY } from "./queries.js";
 
 // Sorts a search can ask for (keys are what the API accepts)
 export const SORTS = {
@@ -37,6 +37,16 @@ export async function listAnime({ list, q, genres, format, year, season, status,
 
 // Related titles in the order people care about (story order first)
 const RELATION_ORDER = ["PREQUEL", "SEQUEL", "PARENT", "SIDE_STORY", "SPIN_OFF", "ALTERNATIVE", "SUMMARY", "CHARACTER", "OTHER"];
+
+// Genres that only apply to adult titles, which this site never shows
+const ADULT_GENRES = ["Hentai"];
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// Every genre AniList knows (minus adult-only ones), alphabetical; the list barely changes, so it's cached for a day
+export async function getGenres() {
+  const data = await anilistRequest(GENRES_QUERY, {}, DAY_MS);
+  return data.GenreCollection.filter((g) => !ADULT_GENRES.includes(g)).sort((a, b) => a.localeCompare(b));
+}
 
 const FEATURED_COUNT = 10;
 

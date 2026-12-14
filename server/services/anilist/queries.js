@@ -23,6 +23,8 @@ export const LIST_QUERY = `
   }
 `;
 
+export const GENRES_QUERY = `query { GenreCollection }`;
+
 // Trending titles with the extra fields the home slideshow needs (extra are fetched because some have no banner)
 export const FEATURED_QUERY = `
   query {

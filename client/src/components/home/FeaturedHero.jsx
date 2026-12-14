@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useFetch } from "../../hooks/useFetch.js";
-import { displayTitle, sizeByLength, stripHtml, titleCase } from "../../lib/anime.js";
+import { displayTitle, formatScore, sizeByLength, stripHtml, titleCase } from "../../lib/anime.js";
 import { btnPrimary } from "../../lib/styles.js";
 import SaveButton from "../anime/SaveButton.jsx";
 import Icon from "../ui/Icon.jsx";
 
-const HEIGHT = "min-h-[22rem] md:min-h-[27rem]";
+const HEIGHT = "min-h-[22rem] md:min-h-[27rem] 2xl:min-h-[32rem]";
 const SLIDE_MS = 8000;
 // Longer titles get smaller type so they fit in two lines without being cut off
-const TITLE_SIZES = [[22, "text-4xl md:text-5xl"], [38, "text-3xl md:text-4xl"], [Infinity, "text-2xl md:text-3xl"]];
+const TITLE_SIZES = [[22, "text-4xl md:text-5xl 2xl:text-6xl"], [38, "text-3xl md:text-4xl 2xl:text-5xl"], [Infinity, "text-2xl md:text-3xl 2xl:text-4xl"]];
 
 const arrowClass =
   "nj-glass-strong flex items-center justify-center rounded-full text-text transition duration-150 hover:scale-105 active:scale-95";
@@ -92,7 +92,7 @@ export default function FeaturedHero() {
       )}
 
       {/* Keyed by the slide so its text eases in again each time it changes */}
-      <div key={anime.id} className={`relative flex flex-col justify-end gap-3.5 p-6 md:max-w-2xl md:py-10 md:pl-20 md:pr-10 ${HEIGHT}`}>
+      <div key={anime.id} className={`relative flex flex-col justify-end gap-3.5 p-6 md:max-w-2xl md:py-10 md:pl-20 md:pr-10 2xl:max-w-3xl 2xl:pl-24 ${HEIGHT}`}>
         <p className="nj-slide-up flex items-center gap-2 text-xs font-semibold uppercase tracking-widest" style={rise(0)}>
           <span className="nj-rainbow-bg h-1.5 w-6 rounded-full" />
           <span className="nj-rainbow-text">Trending now</span>
@@ -102,13 +102,13 @@ export default function FeaturedHero() {
           {anime.averageScore && (
             <span className="flex items-center gap-1 font-semibold">
               <Icon name="star" size={14} filled className="text-amber-300" />
-              {anime.averageScore}%
+              {formatScore(anime.averageScore)}
             </span>
           )}
           {meta.map((item) => <span key={item}>{item}</span>)}
           {anime.genres.slice(0, 3).map((g) => <span key={g} className="rounded-full border border-text/20 px-2.5 py-0.5 text-xs">{g}</span>)}
         </p>
-        <p className="nj-slide-up line-clamp-3 max-w-xl text-sm leading-relaxed text-text/75" style={rise(3)}>{stripHtml(anime.description)}</p>
+        <p className="nj-slide-up line-clamp-3 max-w-xl text-sm leading-relaxed 2xl:max-w-2xl 2xl:text-base text-text/75" style={rise(3)}>{stripHtml(anime.description)}</p>
         <div className="nj-slide-up mt-1 flex flex-wrap gap-2" style={rise(4)}>
           <Link to={`/anime/${anime.id}`} className={`${btnPrimary} inline-flex items-center gap-1.5 px-5 py-2.5`}>
             View details

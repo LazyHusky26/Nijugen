@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { PAGE_WIDTH } from "../../lib/styles.js";
 import Icon from "../ui/Icon.jsx";
 import Logo from "./Logo.jsx";
 import NavLinks from "./NavLinks.jsx";
@@ -17,7 +18,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-10 px-3 pt-3">
-      <div className="relative mx-auto max-w-7xl">
+      <div className={`relative mx-auto ${PAGE_WIDTH}`}>
         <div aria-hidden className="nj-glass absolute inset-0 overflow-hidden rounded-xl shadow-lg shadow-black/10">
           <div className="nj-rainbow-bg nj-brand-line absolute inset-x-0 bottom-0 h-px" />
         </div>

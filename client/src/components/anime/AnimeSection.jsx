@@ -23,7 +23,7 @@ export default function AnimeSection({ title, items, seeAll, action, noteFor }) 
       <Shelf>
         {items
           ? items.map((anime) => <AnimeCard key={anime.id} anime={anime} note={noteFor?.(anime)} />)
-          : Array.from({ length: 8 }, (_, i) => <CardSkeleton key={i} />)}
+          : Array.from({ length: 10 }, (_, i) => <CardSkeleton key={i} />)}
       </Shelf>
     </section>
   );

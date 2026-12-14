@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useFetch } from "../hooks/useFetch.js";
 import { useLibrary } from "../hooks/useLibrary.js";
-import { displayTitle, sizeByLength, stripHtml, timeUntil, titleCase } from "../lib/anime.js";
+import { displayTitle, formatScore, sizeByLength, stripHtml, timeUntil, titleCase } from "../lib/anime.js";
 import { btn } from "../lib/styles.js";
 import AnimeInfo from "../components/anime/AnimeInfo.jsx";
 import AnimeSection from "../components/anime/AnimeSection.jsx";
@@ -17,16 +17,16 @@ const RELATION_LABELS = {
   ALTERNATIVE: "Alternative", SUMMARY: "Recap", CHARACTER: "Same characters", OTHER: "Related",
 };
 // Longer titles get smaller type so they stay readable
-const TITLE_SIZES = [[30, "text-3xl md:text-5xl"], [52, "text-2xl md:text-4xl"], [Infinity, "text-xl md:text-3xl"]];
+const TITLE_SIZES = [[30, "text-3xl md:text-5xl 2xl:text-6xl"], [52, "text-2xl md:text-4xl 2xl:text-5xl"], [Infinity, "text-xl md:text-3xl 2xl:text-4xl"]];
 const STATUS_DOT = { RELEASING: "bg-emerald-400", FINISHED: "bg-text/40", NOT_YET_RELEASED: "bg-amber-400", CANCELLED: "bg-red-400", HIATUS: "bg-amber-400" };
 
 function DetailSkeleton() {
   return (
     <div role="status" aria-label="Loading">
-      <div className="nj-shimmer h-56 rounded-2xl md:h-80" />
+      <div className="nj-shimmer h-56 rounded-2xl md:h-80 2xl:h-[26rem]" />
       <div className="-mt-24 flex gap-6 px-2 md:-mt-32 md:px-8">
-        <div className="nj-shimmer aspect-[2/3] w-36 flex-none rounded-xl md:w-52" />
-        <div className="flex-1 pt-28 md:pt-36">
+        <div className="nj-shimmer aspect-[2/3] w-36 flex-none rounded-xl md:w-52 2xl:w-64" />
+        <div className="flex-1 pt-28 md:pt-36 2xl:pt-44">
           <div className="nj-shimmer h-9 w-2/3 rounded" />
           <div className="nj-shimmer mt-3 h-4 w-1/3 rounded" />
         </div>
@@ -55,7 +55,7 @@ export default function AnimeDetailPage() {
 
   return (
     <article>
-      <div className="relative h-56 overflow-hidden rounded-2xl ring-1 ring-text/10 md:h-80">
+      <div className="relative h-56 overflow-hidden rounded-2xl ring-1 ring-text/10 md:h-80 2xl:h-[26rem]">
         <img
           src={anime.bannerImage ?? anime.coverImage.extraLarge}
           alt=""
@@ -64,14 +64,14 @@ export default function AnimeDetailPage() {
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-bg via-bg/30 to-transparent" />
       </div>
 
-      <div className="relative -mt-24 flex flex-col gap-6 px-2 sm:flex-row md:-mt-32 md:px-8">
+      <div className="relative -mt-24 flex flex-col gap-6 px-2 sm:flex-row md:-mt-32 md:px-8 2xl:-mt-40 2xl:gap-10">
         <img
           src={anime.coverImage.extraLarge}
           alt={title}
-          className="nj-slide-up w-36 flex-none self-start rounded-xl shadow-2xl shadow-black/50 ring-1 ring-text/15 md:w-52"
+          className="nj-slide-up w-36 flex-none self-start rounded-xl shadow-2xl shadow-black/50 ring-1 ring-text/15 md:w-52 2xl:w-64"
         />
 
-        <div className="min-w-0 flex-1 sm:pt-24 md:pt-32">
+        <div className="min-w-0 flex-1 sm:pt-24 md:pt-32 2xl:pt-40">
           <h1 className={`nj-slide-up font-bold leading-tight tracking-tight ${sizeByLength(title, TITLE_SIZES)}`} style={{ animationDelay: "60ms", animationFillMode: "backwards" }}>
             {title}
           </h1>
@@ -81,7 +81,7 @@ export default function AnimeDetailPage() {
             {anime.averageScore && (
               <span className="flex items-center gap-1.5 font-semibold">
                 <Icon name="star" size={16} filled className="text-amber-300" />
-                {anime.averageScore}%
+                {formatScore(anime.averageScore)}
               </span>
             )}
             <span className="flex items-center gap-2 text-muted">
@@ -121,7 +121,7 @@ export default function AnimeDetailPage() {
             ))}
           </div>
 
-          <ReadMore text={stripHtml(anime.description) || "No description available."} className="mt-5 max-w-3xl text-sm leading-relaxed text-text/80" />
+          <ReadMore text={stripHtml(anime.description) || "No description available."} className="mt-5 max-w-3xl text-sm leading-relaxed text-text/80 2xl:max-w-4xl 2xl:text-base" />
         </div>
       </div>
 

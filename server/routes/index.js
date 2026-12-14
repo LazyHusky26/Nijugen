@@ -13,6 +13,7 @@ import * as effects from "./effects.js";
 export const matchRoute = createRouter([
   { path: "/api/health", handler: health },
 
+  { path: "/api/genres", handler: anime.genres },
   { path: "/api/anime", handler: anime.list },
   { path: "/api/anime/featured", handler: anime.featured }, // before :id so it isn't read as an id
   { path: "/api/anime/:id", handler: anime.detail },

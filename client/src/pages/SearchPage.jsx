@@ -16,7 +16,10 @@ export default function SearchPage() {
   const defaultSort = q ? "relevance" : "popular";
   const activeCount = FILTER_KEYS.filter((key) => params.has(key)).length;
 
-  const { data, loading, error } = useFetch(`/anime?${params}`);
+  // 24 a page fills whole rows at 2, 3, 4, 6 and 8 columns
+  const api = new URLSearchParams(params);
+  api.set("perPage", "24");
+  const { data, loading, error } = useFetch(`/anime?${api}`);
 
   // Changing a filter goes back to page 1; changing the page scrolls up to the new results
   function setFilter(key, value) {
@@ -40,7 +43,7 @@ export default function SearchPage() {
       <FilterBar params={params} setFilter={setFilter} defaultSort={defaultSort} activeCount={activeCount} onClear={clearFilters} />
 
       {error && <ErrorMessage error={error} />}
-      {loading && !data && <GridSkeleton count={18} />}
+      {loading && !data && <GridSkeleton count={24} />}
       {data && data.media.length === 0 && (
         <p className="py-10 text-center text-muted">
           No anime found.{activeCount > 0 && " Try removing a filter."}
