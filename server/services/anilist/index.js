@@ -38,13 +38,12 @@ export async function listAnime({ list, q, genres, format, year, season, status,
 // Related titles in the order people care about (story order first)
 const RELATION_ORDER = ["PREQUEL", "SEQUEL", "PARENT", "SIDE_STORY", "SPIN_OFF", "ALTERNATIVE", "SUMMARY", "CHARACTER", "OTHER"];
 
-// One trending title with a banner for the home page; the pick changes daily but stays put within a day
+const FEATURED_COUNT = 10;
+
+// The top trending titles that have a banner and a description, in trending order, for the home slideshow
 export async function getFeatured() {
   const data = await anilistRequest(FEATURED_QUERY, {});
-  const candidates = data.Page.media.filter((m) => m.bannerImage && m.description).slice(0, 6);
-  if (!candidates.length) return null;
-  const day = Math.floor(Date.now() / 86_400_000);
-  return candidates[day % candidates.length];
+  return data.Page.media.filter((m) => m.bannerImage && m.description).slice(0, FEATURED_COUNT);
 }
 
 const withoutAdult = (media) => media && !media.isAdult;

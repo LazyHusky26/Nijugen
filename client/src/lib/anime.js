@@ -32,3 +32,8 @@ export function timeUntil(seconds) {
   if (hours < 48) return `in ${hours} hour${hours === 1 ? "" : "s"}`;
   return `in ${Math.round(hours / 24)} days`;
 }
+
+// The class for the first tier whose max length fits `text`, so longer titles get smaller type: tiers = [[maxLength, className], ...]
+export function sizeByLength(text, tiers) {
+  return tiers.find(([max]) => text.length <= max)[1];
+}

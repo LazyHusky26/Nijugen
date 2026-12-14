@@ -23,10 +23,10 @@ export const LIST_QUERY = `
   }
 `;
 
-// A few trending titles with the extra fields the home banner needs
+// Trending titles with the extra fields the home slideshow needs (extra are fetched because some have no banner)
 export const FEATURED_QUERY = `
   query {
-    Page(page: 1, perPage: 12) {
+    Page(page: 1, perPage: 25) {
       media(type: ANIME, isAdult: false, sort: TRENDING_DESC, status_not: NOT_YET_RELEASED) {
         ${CARD_FIELDS}
         bannerImage

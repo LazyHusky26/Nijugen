@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useFetch } from "../hooks/useFetch.js";
 import { useLibrary } from "../hooks/useLibrary.js";
-import { displayTitle, stripHtml, timeUntil, titleCase } from "../lib/anime.js";
+import { displayTitle, sizeByLength, stripHtml, timeUntil, titleCase } from "../lib/anime.js";
 import { btn } from "../lib/styles.js";
 import AnimeInfo from "../components/anime/AnimeInfo.jsx";
 import AnimeSection from "../components/anime/AnimeSection.jsx";
@@ -16,6 +16,8 @@ const RELATION_LABELS = {
   PREQUEL: "Prequel", SEQUEL: "Sequel", PARENT: "Main story", SIDE_STORY: "Side story", SPIN_OFF: "Spin-off",
   ALTERNATIVE: "Alternative", SUMMARY: "Recap", CHARACTER: "Same characters", OTHER: "Related",
 };
+// Longer titles get smaller type so they stay readable
+const TITLE_SIZES = [[30, "text-3xl md:text-5xl"], [52, "text-2xl md:text-4xl"], [Infinity, "text-xl md:text-3xl"]];
 const STATUS_DOT = { RELEASING: "bg-emerald-400", FINISHED: "bg-text/40", NOT_YET_RELEASED: "bg-amber-400", CANCELLED: "bg-red-400", HIATUS: "bg-amber-400" };
 
 function DetailSkeleton() {
@@ -70,7 +72,7 @@ export default function AnimeDetailPage() {
         />
 
         <div className="min-w-0 flex-1 sm:pt-24 md:pt-32">
-          <h1 className="nj-slide-up text-3xl font-bold leading-tight tracking-tight md:text-5xl" style={{ animationDelay: "60ms", animationFillMode: "backwards" }}>
+          <h1 className={`nj-slide-up font-bold leading-tight tracking-tight ${sizeByLength(title, TITLE_SIZES)}`} style={{ animationDelay: "60ms", animationFillMode: "backwards" }}>
             {title}
           </h1>
           {anime.title.romaji !== title && <p className="mt-1 text-muted">{anime.title.romaji}</p>}
