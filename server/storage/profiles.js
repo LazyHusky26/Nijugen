@@ -28,10 +28,20 @@ export async function listProfiles() {
   return profiles.filter(Boolean).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
 }
 
-export async function createProfile({ name, color }) {
+function validName(name) {
   const trimmed = String(name ?? "").trim();
   if (!trimmed || trimmed.length > 24) throw new HttpError(400, "Name must be 1-24 characters");
+  return trimmed;
+}
+
+function validColor(color) {
   if (!COLOR_PATTERN.test(color ?? "")) throw new HttpError(400, "Invalid color");
+  return color;
+}
+
+export async function createProfile({ name, color }) {
+  const trimmed = validName(name);
+  validColor(color);
 
   const profile = { id: crypto.randomUUID(), name: trimmed, color, createdAt: new Date().toISOString() };
   await writeJson(profileFile(profile.id), profile);
@@ -45,6 +55,14 @@ export async function updateProfile(id, patch) {
   const next = { ...profile, ...patch, id };
   await writeJson(profileFile(id), next);
   return next;
+}
+
+// Changes the name and/or color only; anything else in the body is ignored
+export async function editProfile(id, body) {
+  const patch = {};
+  if (body && "name" in body) patch.name = validName(body.name);
+  if (body && "color" in body) patch.color = validColor(body.color);
+  return updateProfile(id, patch);
 }
 
 export async function deleteProfile(id) {

@@ -1,53 +1,47 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { useProfile } from "../../hooks/useProfile.js";
-import ProfileAvatar from "../profile/ProfileAvatar.jsx";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
+import Icon from "../ui/Icon.jsx";
+import Logo from "./Logo.jsx";
+import NavLinks from "./NavLinks.jsx";
+import ProfileMenu from "./ProfileMenu.jsx";
+import SearchBox from "./SearchBox.jsx";
 
+// A floating frosted bar. The glass is its own layer so dropdowns inside can blur what's behind them too
 export default function Navbar() {
-  const [query, setQuery] = useState("");
-  const navigate = useNavigate();
-  const { activeProfile, selectProfile } = useProfile();
+  const { pathname } = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  function handleSubmit(e) {
-    e.preventDefault();
-    const q = query.trim();
-    if (q) navigate(`/search?q=${encodeURIComponent(q)}`);
-  }
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-10 border-b border-text/10 bg-bg/90 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center gap-6 px-4 py-3">
-        <Link to="/" className="text-2xl font-bold text-accent">
-          Nijugen
-        </Link>
-        <form onSubmit={handleSubmit} className="flex-1">
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search anime..."
-            className="w-full max-w-md rounded-lg bg-surface px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-accent"
-          />
-        </form>
-        <Link to="/search" className="text-sm text-muted hover:text-text">
-          Browse
-        </Link>
-        <Link to="/list" className="text-sm text-muted hover:text-text">
-          My List
-        </Link>
-        <Link to="/theme" className="text-sm text-muted hover:text-text">
-          Theme
-        </Link>
-        <Link to="/settings" className="text-sm text-muted hover:text-text">
-          Settings
-        </Link>
-        <button
-          onClick={() => selectProfile(null)}
-          title={`${activeProfile.name} (click to switch profile)`}
-          className="flex items-center gap-2 text-sm text-muted hover:text-text"
-        >
-          <ProfileAvatar profile={activeProfile} />
-          Switch
-        </button>
+    <header className="sticky top-0 z-10 px-3 pt-3">
+      <div className="relative mx-auto max-w-7xl">
+        <div aria-hidden className="nj-glass absolute inset-0 rounded-xl shadow-lg shadow-black/10" />
+
+        <div className="relative flex items-center gap-2 px-3 py-2 md:gap-3">
+          <Logo />
+          <NavLinks className="ml-2 hidden items-center gap-1 md:flex" />
+          <div className="flex min-w-0 flex-1 justify-end md:justify-center">
+            <SearchBox />
+          </div>
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-expanded={menuOpen}
+            aria-label="Menu"
+            className="rounded-lg p-2 text-muted transition-colors hover:bg-text/10 hover:text-text md:hidden"
+          >
+            <Icon name={menuOpen ? "close" : "menu"} />
+          </button>
+          <ProfileMenu />
+        </div>
+
+        {menuOpen && (
+          <div className="nj-glass-strong nj-pop absolute inset-x-0 top-full mt-2 origin-top rounded-xl p-2 shadow-2xl shadow-black/40 md:hidden">
+            <NavLinks className="flex flex-col gap-1" onNavigate={() => setMenuOpen(false)} />
+          </div>
+        )}
       </div>
     </header>
   );

@@ -1,5 +1,5 @@
 import { anilistRequest } from "./client.js";
-import { LIST_QUERY, DETAIL_QUERY } from "./queries.js";
+import { LIST_QUERY, DETAIL_QUERY, FEATURED_QUERY } from "./queries.js";
 
 // Sorts a search can ask for (keys are what the API accepts)
 export const SORTS = {
@@ -37,6 +37,15 @@ export async function listAnime({ list, q, genres, format, year, season, status,
 
 // Related titles in the order people care about (story order first)
 const RELATION_ORDER = ["PREQUEL", "SEQUEL", "PARENT", "SIDE_STORY", "SPIN_OFF", "ALTERNATIVE", "SUMMARY", "CHARACTER", "OTHER"];
+
+// One trending title with a banner for the home page; the pick changes daily but stays put within a day
+export async function getFeatured() {
+  const data = await anilistRequest(FEATURED_QUERY, {});
+  const candidates = data.Page.media.filter((m) => m.bannerImage && m.description).slice(0, 6);
+  if (!candidates.length) return null;
+  const day = Math.floor(Date.now() / 86_400_000);
+  return candidates[day % candidates.length];
+}
 
 const withoutAdult = (media) => media && !media.isAdult;
 

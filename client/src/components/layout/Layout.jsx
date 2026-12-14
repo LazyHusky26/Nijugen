@@ -1,7 +1,9 @@
+import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { useTheme } from "../../hooks/useTheme.js";
 import { usePreferences } from "../../hooks/usePreferences.js";
 import BackgroundEffects from "../effects/BackgroundEffects.jsx";
+import Footer from "./Footer.jsx";
 import Navbar from "./Navbar.jsx";
 
 // Shared frame around every page; the current page renders where <Outlet /> is
@@ -9,6 +11,11 @@ export default function Layout() {
   const { pathname } = useLocation();
   const { theme } = useTheme();
   const { prefs } = usePreferences();
+
+  // A new page starts at the top
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <>
@@ -23,6 +30,7 @@ export default function Layout() {
       <main key={pathname} className="nj-enter mx-auto max-w-7xl px-4 py-8">
         <Outlet />
       </main>
+      <Footer />
     </>
   );
 }

@@ -65,9 +65,19 @@ export function LibraryProvider({ profileId, children }) {
     }
   }, [base]);
 
+  const clearSaved = useCallback(async () => {
+    setLibrary((cur) => ({ ...cur, saved: [] }));
+    try {
+      setLibrary(await api(`${base}/saved`, { method: "DELETE" }));
+    } catch (err) {
+      api(base).then(setLibrary).catch(() => {});
+      throw err;
+    }
+  }, [base]);
+
   const value = useMemo(
-    () => ({ ...library, isSaved: (id) => savedIds.has(id), toggleSaved, trackView, clearRecent }),
-    [library, savedIds, toggleSaved, trackView, clearRecent],
+    () => ({ ...library, isSaved: (id) => savedIds.has(id), toggleSaved, trackView, clearRecent, clearSaved }),
+    [library, savedIds, toggleSaved, trackView, clearRecent, clearSaved],
   );
 
   return <LibraryContext.Provider value={value}>{children}</LibraryContext.Provider>;

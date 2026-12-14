@@ -32,7 +32,7 @@ export default function Modal({ title, onClose, children, headerActions, width =
       // Clicks on the dimmed area land on the <dialog> itself
       onClick={(e) => e.target === ref.current && close()}
       style={{ width: `min(${width}, calc(100vw - 2rem))` }}
-      className="nj-modal m-auto max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-xl border border-text/15 bg-surface p-0 text-text shadow-2xl shadow-black/40 backdrop:bg-black/60 backdrop:backdrop-blur-[2px]"
+      className="nj-modal m-auto max-h-[calc(100dvh-2rem)] overflow-y-auto nj-glass-strong rounded-2xl p-0 text-text shadow-2xl shadow-black/50 backdrop:bg-black/60 backdrop:backdrop-blur-[3px]"
     >
       <div className="p-5">
         <div className="flex items-start justify-between gap-3">

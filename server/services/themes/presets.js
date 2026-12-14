@@ -7,7 +7,7 @@ export const BUILT_IN_THEMES = [
     id: "builtin-dark",
     name: "Dark",
     theme: {
-      colors: { bg: "#0f0f14", surface: "#1a1a24", text: "#f2f2f7", muted: "#9a9ab0", accent: "#8b5cf6" },
+      colors: { bg: "#0f0f14", surface: "#1a1a24", text: "#f2f2f7", muted: "#9a9ab0", accent: "#f43f5e" },
       background,
       effect,
       font: "sans",
@@ -18,7 +18,7 @@ export const BUILT_IN_THEMES = [
     id: "builtin-light",
     name: "Light",
     theme: {
-      colors: { bg: "#f7f7fb", surface: "#ffffff", text: "#1a1a24", muted: "#6b6b80", accent: "#7c3aed" },
+      colors: { bg: "#f7f7fb", surface: "#ffffff", text: "#1a1a24", muted: "#6b6b80", accent: "#e11d48" },
       background: { ...background, from: "#f7f7fb", to: "#ffffff" },
       effect,
       font: "sans",

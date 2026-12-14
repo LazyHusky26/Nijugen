@@ -16,7 +16,7 @@ export default function GenreChips({ selected, onToggle }) {
             disabled={full && !on}
             title={full && !on ? `Up to ${MAX_GENRES} genres` : undefined}
             className={`rounded-full border px-3 py-1 text-xs transition active:translate-y-px disabled:pointer-events-none disabled:opacity-40 ${
-              on ? "border-accent bg-accent text-white" : "border-text/15 text-muted hover:border-text/40 hover:text-text"
+              on ? "border-accent bg-accent text-white shadow-md shadow-accent/25" : "border-text/15 text-muted hover:border-text/40 hover:text-text"
             }`}
           >
             {genre}

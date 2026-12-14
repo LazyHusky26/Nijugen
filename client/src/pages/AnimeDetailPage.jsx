@@ -1,19 +1,37 @@
 import { useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useFetch } from "../hooks/useFetch.js";
 import { useLibrary } from "../hooks/useLibrary.js";
-import SaveButton from "../components/anime/SaveButton.jsx";
+import { displayTitle, stripHtml, timeUntil, titleCase } from "../lib/anime.js";
+import { btn } from "../lib/styles.js";
+import AnimeInfo from "../components/anime/AnimeInfo.jsx";
 import AnimeSection from "../components/anime/AnimeSection.jsx";
 import CharacterList from "../components/anime/CharacterList.jsx";
-import { btn } from "../lib/styles.js";
-import { displayTitle, stripHtml, titleCase } from "../lib/anime.js";
-import Loading from "../components/ui/Loading.jsx";
+import SaveButton from "../components/anime/SaveButton.jsx";
 import ErrorMessage from "../components/ui/ErrorMessage.jsx";
+import Icon from "../components/ui/Icon.jsx";
+import ReadMore from "../components/ui/ReadMore.jsx";
 
 const RELATION_LABELS = {
   PREQUEL: "Prequel", SEQUEL: "Sequel", PARENT: "Main story", SIDE_STORY: "Side story", SPIN_OFF: "Spin-off",
   ALTERNATIVE: "Alternative", SUMMARY: "Recap", CHARACTER: "Same characters", OTHER: "Related",
 };
+const STATUS_DOT = { RELEASING: "bg-emerald-400", FINISHED: "bg-text/40", NOT_YET_RELEASED: "bg-amber-400", CANCELLED: "bg-red-400", HIATUS: "bg-amber-400" };
+
+function DetailSkeleton() {
+  return (
+    <div role="status" aria-label="Loading">
+      <div className="nj-shimmer h-56 rounded-2xl md:h-80" />
+      <div className="-mt-24 flex gap-6 px-2 md:-mt-32 md:px-8">
+        <div className="nj-shimmer aspect-[2/3] w-36 flex-none rounded-xl md:w-52" />
+        <div className="flex-1 pt-28 md:pt-36">
+          <div className="nj-shimmer h-9 w-2/3 rounded" />
+          <div className="nj-shimmer mt-3 h-4 w-1/3 rounded" />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function AnimeDetailPage() {
   const { id } = useParams();
@@ -25,68 +43,100 @@ export default function AnimeDetailPage() {
     if (anime) trackView(anime);
   }, [anime, trackView]);
 
-  if (loading) return <Loading />;
+  if (loading) return <DetailSkeleton />;
   if (error) return <ErrorMessage error={error} />;
   if (!anime) return null;
 
   const title = displayTitle(anime.title);
   const relationLabel = Object.fromEntries(anime.related.map((r) => [r.id, RELATION_LABELS[r.relationType]]));
-  const facts = [
-    titleCase(anime.format),
-    titleCase(anime.status),
-    anime.episodes && `${anime.episodes} episodes`,
-    anime.duration && `${anime.duration} min`,
-    anime.season && `${titleCase(anime.season)} ${anime.seasonYear}`,
-    anime.studios.nodes[0]?.name,
-  ].filter(Boolean);
+  const next = anime.nextAiringEpisode;
 
   return (
     <article>
-      {anime.bannerImage && (
-        <img src={anime.bannerImage} alt="" className="mb-6 h-48 w-full rounded-xl object-cover md:h-64" />
-      )}
+      <div className="relative h-56 overflow-hidden rounded-2xl ring-1 ring-text/10 md:h-80">
+        <img
+          src={anime.bannerImage ?? anime.coverImage.extraLarge}
+          alt=""
+          className={`h-full w-full object-cover ${anime.bannerImage ? "" : "scale-110 blur-2xl"}`}
+        />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-bg via-bg/30 to-transparent" />
+      </div>
 
-      <div className="flex flex-col gap-6 md:flex-row">
-        <img src={anime.coverImage.extraLarge} alt={title} className="w-48 flex-none self-start rounded-lg" />
+      <div className="relative -mt-24 flex flex-col gap-6 px-2 sm:flex-row md:-mt-32 md:px-8">
+        <img
+          src={anime.coverImage.extraLarge}
+          alt={title}
+          className="nj-slide-up w-36 flex-none self-start rounded-xl shadow-2xl shadow-black/50 ring-1 ring-text/15 md:w-52"
+        />
 
-        <div>
-          <h1 className="text-3xl font-bold">{title}</h1>
-          {anime.title.romaji !== title && <p className="text-muted">{anime.title.romaji}</p>}
+        <div className="min-w-0 flex-1 sm:pt-24 md:pt-32">
+          <h1 className="nj-slide-up text-3xl font-bold leading-tight tracking-tight md:text-5xl" style={{ animationDelay: "60ms", animationFillMode: "backwards" }}>
+            {title}
+          </h1>
+          {anime.title.romaji !== title && <p className="mt-1 text-muted">{anime.title.romaji}</p>}
 
-          <p className="mt-3 text-sm text-muted">
-            {anime.averageScore && <span className="font-semibold text-accent">{anime.averageScore}% · </span>}
-            {facts.join(" · ")}
-          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+            {anime.averageScore && (
+              <span className="flex items-center gap-1.5 font-semibold">
+                <Icon name="star" size={16} filled className="text-amber-300" />
+                {anime.averageScore}%
+              </span>
+            )}
+            <span className="flex items-center gap-2 text-muted">
+              <span className={`h-2 w-2 rounded-full ${STATUS_DOT[anime.status] ?? "bg-text/40"}`} />
+              {titleCase(anime.status)}
+            </span>
+            {anime.seasonYear && <span className="text-muted">{anime.seasonYear}</span>}
+          </div>
 
-          {anime.nextAiringEpisode && (
-            <p className="mt-2 text-sm">
-              Episode {anime.nextAiringEpisode.episode} airs{" "}
-              {new Date(anime.nextAiringEpisode.airingAt * 1000).toLocaleString()}
+          {next && (
+            <p className="nj-glass mt-4 inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm">
+              <span className="h-2 w-2 rounded-full bg-accent" />
+              Episode {next.episode} airs {timeUntil(next.airingAt)}
             </p>
           )}
 
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-5 flex flex-wrap gap-2">
             <SaveButton anime={anime} />
             {anime.trailerUrl && (
-              <a href={anime.trailerUrl} target="_blank" rel="noopener noreferrer" className={`${btn} inline-block`}>
-                Watch trailer ↗
+              <a href={anime.trailerUrl} target="_blank" rel="noopener noreferrer" className={`${btn} inline-flex items-center gap-1.5`}>
+                <Icon name="play" size={14} filled />
+                Trailer
+                <Icon name="external" size={13} className="text-muted" />
               </a>
             )}
           </div>
 
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-5 flex flex-wrap gap-2">
             {anime.genres.map((g) => (
-              <span key={g} className="rounded-full bg-surface px-3 py-1 text-xs">{g}</span>
+              <Link
+                key={g}
+                to={`/search?genres=${encodeURIComponent(g)}`}
+                className="rounded-full border border-text/15 px-3 py-1 text-xs text-muted transition hover:border-accent hover:text-text active:scale-95"
+              >
+                {g}
+              </Link>
             ))}
           </div>
 
-          <p className="mt-4 max-w-3xl whitespace-pre-line text-sm leading-relaxed text-muted">
-            {stripHtml(anime.description) || "No description available."}
-          </p>
+          <ReadMore text={stripHtml(anime.description) || "No description available."} className="mt-5 max-w-3xl text-sm leading-relaxed text-text/80" />
         </div>
       </div>
 
       <div className="mt-10">
+        <AnimeInfo
+          facts={[
+            ["Format", titleCase(anime.format)],
+            ["Episodes", anime.episodes],
+            ["Duration", anime.duration && `${anime.duration} min`],
+            ["Season", anime.season && `${titleCase(anime.season)} ${anime.seasonYear}`],
+            ["Studio", anime.studios.nodes[0]?.name],
+            ["Status", titleCase(anime.status)],
+          ]}
+        />
+      </div>
+
+      <div className="mt-12">
         {anime.characters.length > 0 && <CharacterList characters={anime.characters} />}
         {anime.related.length > 0 && <AnimeSection title="Related" items={anime.related} noteFor={(a) => relationLabel[a.id]} />}
         {anime.recommended.length > 0 && <AnimeSection title="You might also like" items={anime.recommended} />}

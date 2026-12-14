@@ -1,53 +1,46 @@
 import { useState } from "react";
+import { btn, btnPrimary, inputClass } from "../../lib/styles.js";
+import ColorPicker, { PROFILE_COLORS } from "./ColorPicker.jsx";
+import ProfileAvatar from "./ProfileAvatar.jsx";
 
-const COLORS = ["#8b5cf6", "#ec4899", "#ef4444", "#f97316", "#eab308", "#22c55e", "#06b6d4", "#3b82f6"];
-
+// Make a new profile: the avatar previews your choices as you make them
 export default function ProfileForm({ onCreate, onCancel }) {
   const [name, setName] = useState("");
-  const [color, setColor] = useState(COLORS[0]);
+  const [color, setColor] = useState(PROFILE_COLORS[0]);
   const [error, setError] = useState(null);
+  const [busy, setBusy] = useState(false);
 
   async function handleSubmit(e) {
     e.preventDefault();
+    setBusy(true);
     try {
       await onCreate({ name, color });
     } catch (err) {
       setError(err.message);
+      setBusy(false);
     }
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex w-72 flex-col gap-4 rounded-xl bg-surface p-5">
+    <form onSubmit={handleSubmit} className="nj-glass-strong nj-slide-up flex w-80 max-w-full flex-col items-center gap-5 rounded-2xl p-6">
+      <ProfileAvatar profile={{ name, color }} size="h-24 w-24 text-4xl transition-colors duration-200" />
       <input
         autoFocus
         value={name}
-        onChange={(e) => setName(e.target.value)}
+        onChange={(e) => {
+          setName(e.target.value);
+          setError(null);
+        }}
         maxLength={24}
         placeholder="Profile name"
-        className="rounded-lg bg-bg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-accent"
+        aria-label="Profile name"
+        className={`${inputClass} text-center`}
       />
-      <div className="flex flex-wrap gap-2">
-        {COLORS.map((c) => (
-          <button
-            type="button"
-            key={c}
-            onClick={() => setColor(c)}
-            aria-label={`Color ${c}`}
-            className={`h-8 w-8 rounded-full ${color === c ? "ring-2 ring-white" : ""}`}
-            style={{ backgroundColor: c }}
-          />
-        ))}
-      </div>
-      {error && <p className="text-sm text-red-400">{error}</p>}
-      <div className="flex gap-2">
-        <button type="submit" className="flex-1 rounded-lg bg-accent py-2 text-sm font-semibold text-white">
-          Create
-        </button>
-        {onCancel && (
-          <button type="button" onClick={onCancel} className="rounded-lg bg-bg px-4 py-2 text-sm">
-            Cancel
-          </button>
-        )}
+      <ColorPicker value={color} onChange={setColor} />
+      {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
+      <div className="flex w-full gap-2">
+        <button type="submit" disabled={!name.trim() || busy} className={`${btnPrimary} flex-1 py-2.5`}>Create profile</button>
+        {onCancel && <button type="button" onClick={onCancel} className={`${btn} px-4`}>Cancel</button>}
       </div>
     </form>
   );

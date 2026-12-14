@@ -3,7 +3,7 @@ import { useFetch } from "../hooks/useFetch.js";
 import AnimeGrid from "../components/anime/AnimeGrid.jsx";
 import FilterBar from "../components/search/FilterBar.jsx";
 import Pager from "../components/search/Pager.jsx";
-import Loading from "../components/ui/Loading.jsx";
+import { GridSkeleton } from "../components/anime/CardSkeleton.jsx";
 import ErrorMessage from "../components/ui/ErrorMessage.jsx";
 
 const FILTER_KEYS = ["genres", "format", "year", "season", "status", "sort"];
@@ -36,11 +36,11 @@ export default function SearchPage() {
 
   return (
     <>
-      <h1 className="mb-4 text-xl font-bold">{q ? `Results for “${q}”` : "Browse anime"}</h1>
+      <h1 className="mb-5 text-3xl font-bold tracking-tight">{q ? `Results for “${q}”` : "Browse anime"}</h1>
       <FilterBar params={params} setFilter={setFilter} defaultSort={defaultSort} activeCount={activeCount} onClear={clearFilters} />
 
       {error && <ErrorMessage error={error} />}
-      {loading && !data && <Loading />}
+      {loading && !data && <GridSkeleton count={18} />}
       {data && data.media.length === 0 && (
         <p className="py-10 text-center text-muted">
           No anime found.{activeCount > 0 && " Try removing a filter."}

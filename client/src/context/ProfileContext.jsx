@@ -29,6 +29,12 @@ export function ProfileProvider({ children }) {
     return profile;
   }, []);
 
+  const updateProfile = useCallback(async (id, patch) => {
+    const profile = await api(`/profiles/${id}`, { method: "PUT", body: patch });
+    setProfiles((list) => list.map((p) => (p.id === id ? profile : p)));
+    return profile;
+  }, []);
+
   const deleteProfile = useCallback(async (id) => {
     await api(`/profiles/${id}`, { method: "DELETE" });
     setProfiles((list) => list.filter((p) => p.id !== id));
@@ -39,7 +45,7 @@ export function ProfileProvider({ children }) {
 
   return (
     <ProfileContext.Provider
-      value={{ profiles, activeProfile, loading, selectProfile, createProfile, deleteProfile }}
+      value={{ profiles, activeProfile, loading, selectProfile, createProfile, updateProfile, deleteProfile }}
     >
       {children}
     </ProfileContext.Provider>

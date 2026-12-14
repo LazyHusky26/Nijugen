@@ -5,7 +5,9 @@ const HEX = /^#[0-9a-f]{6}$/i;
 // A swatch (opens the color picker) plus an editable hex code
 export default function ColorField({ label, value, onChange }) {
   const [text, setText] = useState(value);
-  useEffect(() => setText(value), [value]);
+  useEffect(() => {
+    setText(value);
+  }, [value]);
 
   function commit(next) {
     setText(next);

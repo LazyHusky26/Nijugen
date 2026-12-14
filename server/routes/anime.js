@@ -1,5 +1,5 @@
 import { HttpError } from "../lib/errors.js";
-import { listAnime, getAnime, SORTS } from "../services/anilist/index.js";
+import { listAnime, getAnime, getFeatured, SORTS } from "../services/anilist/index.js";
 
 const LISTS = ["trending", "popular", "season"];
 const FORMATS = ["TV", "TV_SHORT", "MOVIE", "OVA", "ONA", "SPECIAL"];
@@ -36,6 +36,10 @@ export async function list(req, { query }) {
     perPage: Math.min(50, Number(query.get("perPage")) || 18),
   });
   return Response.json(data);
+}
+
+export async function featured() {
+  return Response.json(await getFeatured());
 }
 
 export async function detail(req, { params }) {

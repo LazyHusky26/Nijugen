@@ -80,6 +80,11 @@ export const addRecent = (profileId, input) => {
   });
 };
 
+export const clearSaved = (profileId) =>
+  change(profileId, (library) => {
+    library.saved = [];
+  });
+
 export const clearRecent = (profileId) =>
   change(profileId, (library) => {
     library.recent = [];

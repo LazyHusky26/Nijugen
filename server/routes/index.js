@@ -14,10 +14,12 @@ export const matchRoute = createRouter([
   { path: "/api/health", handler: health },
 
   { path: "/api/anime", handler: anime.list },
+  { path: "/api/anime/featured", handler: anime.featured }, // before :id so it isn't read as an id
   { path: "/api/anime/:id", handler: anime.detail },
 
   { path: "/api/profiles", handler: profiles.list },
   { method: "POST", path: "/api/profiles", handler: profiles.create },
+  { method: "PUT", path: "/api/profiles/:id", handler: profiles.edit },
   { method: "DELETE", path: "/api/profiles/:id", handler: profiles.remove },
   { path: "/api/profiles/:id/theme", handler: themes.getActive },
   { method: "PUT", path: "/api/profiles/:id/theme", handler: themes.setActive },
@@ -26,6 +28,7 @@ export const matchRoute = createRouter([
 
   { path: "/api/profiles/:id/library", handler: library.get },
   { method: "POST", path: "/api/profiles/:id/library/saved", handler: library.save },
+  { method: "DELETE", path: "/api/profiles/:id/library/saved", handler: library.clearAllSaved },
   { method: "DELETE", path: "/api/profiles/:id/library/saved/:animeId", handler: library.unsave },
   { method: "POST", path: "/api/profiles/:id/library/recent", handler: library.view },
   { method: "DELETE", path: "/api/profiles/:id/library/recent", handler: library.clearViews },

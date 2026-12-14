@@ -6,7 +6,7 @@
   --nj-surface: #1a1a24;
   --nj-text: #f2f2f7;
   --nj-muted: #9a9ab0;
-  --nj-accent: #8b5cf6;
+  --nj-accent: #f43f5e;
   --nj-radius: 8px;
   --nj-font: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
   --nj-bg-image: none;
@@ -45,6 +45,42 @@ body::before {
   transform: scale(1.05);
 }
 
+::selection { background: color-mix(in srgb, var(--nj-accent) 45%, transparent); }
+
+/* One visible focus ring everywhere (keyboard only) */
+:focus-visible { outline: 2px solid var(--nj-accent); outline-offset: 2px; }
+input:focus-visible, select:focus-visible { outline: none; }
+
+/* Thin scrollbars in the theme's colors */
+* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--nj-text) 25%, transparent) transparent; }
+.nj-no-scrollbar { scrollbar-width: none; }
+.nj-no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Native dropdown lists follow the theme */
+option { background: var(--nj-surface); color: var(--nj-text); }
+
+/* Frosted panel: the theme's surface color, see-through, with what's behind it blurred */
+.nj-glass {
+  background: color-mix(in srgb, var(--nj-surface) 58%, transparent);
+  border: 1px solid color-mix(in srgb, var(--nj-text) 10%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+}
+.nj-glass-strong {
+  background: color-mix(in srgb, var(--nj-surface) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--nj-text) 12%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  backdrop-filter: blur(24px) saturate(1.6);
+}
+
+/* Placeholder blocks while something loads */
+@keyframes nj-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.nj-shimmer {
+  background: linear-gradient(100deg, var(--nj-surface) 30%, color-mix(in srgb, var(--nj-text) 9%, var(--nj-surface)) 50%, var(--nj-surface) 70%);
+  background-size: 200% 100%;
+  animation: nj-shimmer 1.6s linear infinite;
+}
+
 /* Motion: short, tied to an action (open, close, apply, save); nothing loops or reacts to scrolling */
 @keyframes nj-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes nj-pop { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: none; } }
@@ -61,6 +97,7 @@ body::before {
 .nj-toast-out { animation: nj-slide-out 0.16s ease-in forwards; }
 .nj-drain { animation: nj-drain linear forwards; }
 
+.nj-pop { animation: nj-pop 0.14s ease-out; }
 .nj-modal[open] { animation: nj-pop 0.18s ease-out; }
 .nj-modal[open]::backdrop { animation: nj-fade 0.18s ease-out; }
 .nj-modal[data-closing] { animation: nj-pop-out 0.15s ease-in forwards; }
