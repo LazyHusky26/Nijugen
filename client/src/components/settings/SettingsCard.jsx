@@ -1,7 +1,7 @@
 // A titled group of settings in a frosted card
-export function SettingsCard({ title, description, children }) {
+export function SettingsCard({ id, title, description, children }) {
   return (
-    <section className="nj-glass rounded-2xl p-5 md:p-6">
+    <section id={id} className="nj-glass scroll-mt-24 rounded-2xl p-5 md:p-6">
       <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
       {description && <p className="mt-0.5 text-sm text-muted">{description}</p>}
       <div className="mt-4 divide-y divide-text/10">{children}</div>

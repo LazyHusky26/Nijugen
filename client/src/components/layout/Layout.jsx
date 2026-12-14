@@ -9,15 +9,18 @@ import Navbar from "./Navbar.jsx";
 
 // Shared frame around every page; the current page renders where <Outlet /> is
 export default function Layout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const { theme } = useTheme();
   const { prefs } = usePreferences();
-  const showEffects = prefs.effects && (prefs.effectsScope === "all" || pathname === "/");
+  // No effects over the video page, so nothing competes with the player
+  const showEffects = prefs.effects && !pathname.startsWith("/watch") && (prefs.effectsScope === "all" || pathname === "/");
 
-  // A new page starts at the top
+  // A new page starts at the top, or at the section a #link names
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
 
   return (
     <>

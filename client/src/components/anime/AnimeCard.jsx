@@ -4,8 +4,8 @@ import { useToast } from "../../hooks/useToast.js";
 import { displayTitle, formatScore, titleCase } from "../../lib/anime.js";
 import Icon from "../ui/Icon.jsx";
 
-// `note` is a small label on the cover (e.g. "Sequel"). The round button saves to My List without opening the page
-export default function AnimeCard({ anime, note }) {
+// `note` is a small label on the cover (e.g. "Sequel"); `to` overrides where the card links. The round button saves to My List without opening the page
+export default function AnimeCard({ anime, note, to }) {
   const { isSaved, toggleSaved } = useLibrary();
   const toast = useToast();
   const title = displayTitle(anime.title);
@@ -14,7 +14,7 @@ export default function AnimeCard({ anime, note }) {
 
   return (
     <div className="group relative w-full">
-      <Link to={`/anime/${anime.id}`} className="block rounded-lg transition-transform duration-200 group-hover:-translate-y-0.5">
+      <Link to={to ?? `/anime/${anime.id}`} className="block rounded-lg transition-transform duration-200 group-hover:-translate-y-0.5">
         <div className="relative aspect-[2/3] overflow-hidden rounded-lg bg-surface ring-1 ring-text/10 transition-shadow duration-200 group-hover:shadow-xl group-hover:shadow-black/30">
           <img
             src={anime.coverImage.large}

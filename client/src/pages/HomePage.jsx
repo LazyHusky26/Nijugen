@@ -9,12 +9,21 @@ import FeaturedHero from "../components/home/FeaturedHero.jsx";
 const ROW_SIZE = 16;
 
 export default function HomePage() {
-  const { saved, recent, clearRecent } = useLibrary();
+  const { saved, recent, watching, clearRecent, clearWatching } = useLibrary();
   const toast = useToast();
 
   return (
     <>
       <FeaturedHero />
+      {watching.length > 0 && (
+        <AnimeSection
+          title="Continue watching"
+          items={watching.slice(0, ROW_SIZE)}
+          noteFor={(a) => `Ep ${a.episode}`}
+          linkFor={(a) => `/watch/${a.id}/${a.episode}`}
+          action={<button onClick={() => clearWatching().catch((err) => toast(err.message, "error"))} className={btnQuiet}>Clear</button>}
+        />
+      )}
       {saved.length > 0 && (
         <AnimeSection title="My List" items={saved.slice(0, ROW_SIZE)} seeAll="/list" />
       )}

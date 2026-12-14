@@ -111,6 +111,9 @@ option { background: var(--nj-surface); color: var(--nj-text); }
 .nj-toast-out { animation: nj-slide-out 0.16s ease-in forwards; }
 .nj-drain { animation: nj-drain linear forwards; }
 
+.nj-no-scrollbar { scrollbar-width: none; }
+.nj-no-scrollbar::-webkit-scrollbar { display: none; }
+
 .nj-pop { animation: nj-pop 0.14s ease-out; }
 .nj-pop[data-closing] { animation: nj-pop-out 0.12s ease-in forwards; pointer-events: none; }
 .nj-modal[open] { animation: nj-pop 0.18s ease-out; }

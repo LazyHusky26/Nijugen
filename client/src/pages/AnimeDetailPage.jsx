@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { useFetch } from "../hooks/useFetch.js";
 import { useLibrary } from "../hooks/useLibrary.js";
 import { displayTitle, formatScore, sizeByLength, stripHtml, timeUntil, titleCase } from "../lib/anime.js";
-import { btn } from "../lib/styles.js";
+import { btn, btnPrimary } from "../lib/styles.js";
 import AnimeInfo from "../components/anime/AnimeInfo.jsx";
 import AnimeSection from "../components/anime/AnimeSection.jsx";
 import CharacterList from "../components/anime/CharacterList.jsx";
@@ -38,7 +38,7 @@ function DetailSkeleton() {
 export default function AnimeDetailPage() {
   const { id } = useParams();
   const { data: anime, loading, error } = useFetch(`/anime/${id}`);
-  const { trackView } = useLibrary();
+  const { trackView, watchingFor } = useLibrary();
 
   // Opening an anime adds it to "Recently viewed"
   useEffect(() => {
@@ -52,6 +52,8 @@ export default function AnimeDetailPage() {
   const title = displayTitle(anime.title);
   const relationLabel = Object.fromEntries(anime.related.map((r) => [r.id, RELATION_LABELS[r.relationType]]));
   const next = anime.nextAiringEpisode;
+  const resume = watchingFor(anime.id);
+  const startAt = Math.min(resume?.episode ?? 1, anime.episodeCount);
 
   return (
     <article>
@@ -99,6 +101,12 @@ export default function AnimeDetailPage() {
           )}
 
           <div className="mt-5 flex flex-wrap gap-2">
+            {anime.episodeCount > 0 && (
+              <Link to={`/watch/${anime.id}/${startAt}`} className={`${btnPrimary} inline-flex items-center gap-1.5 px-5 py-2`}>
+                <Icon name="play" size={14} filled />
+                {resume ? `Continue · Episode ${startAt}` : "Watch now"}
+              </Link>
+            )}
             <SaveButton anime={anime} />
             {anime.trailerUrl && (
               <a href={anime.trailerUrl} target="_blank" rel="noopener noreferrer" className={`${btn} inline-flex items-center gap-1.5`}>

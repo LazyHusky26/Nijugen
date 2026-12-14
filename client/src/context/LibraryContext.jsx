@@ -3,7 +3,7 @@ import { api } from "../lib/api.js";
 
 export const LibraryContext = createContext(null);
 
-const EMPTY = { saved: [], recent: [] };
+const EMPTY = { saved: [], recent: [], watching: [] };
 
 // Only what a card needs; the server keeps this small copy so lists don't need AniList again
 const slim = (a) => ({
@@ -55,6 +55,24 @@ export function LibraryProvider({ profileId, children }) {
     [base],
   );
 
+  // Remembers the episode just opened (and which ones you've opened) so "Continue watching" can pick up there
+  const trackWatch = useCallback(
+    (anime, episode) => {
+      api(`${base}/watching`, { method: "POST", body: { anime: slim(anime), episode } }).then(setLibrary).catch(() => {});
+    },
+    [base],
+  );
+
+  const clearWatching = useCallback(async () => {
+    setLibrary((cur) => ({ ...cur, watching: [] }));
+    try {
+      setLibrary(await api(`${base}/watching`, { method: "DELETE" }));
+    } catch (err) {
+      api(base).then(setLibrary).catch(() => {});
+      throw err;
+    }
+  }, [base]);
+
   const clearRecent = useCallback(async () => {
     setLibrary((cur) => ({ ...cur, recent: [] }));
     try {
@@ -76,8 +94,13 @@ export function LibraryProvider({ profileId, children }) {
   }, [base]);
 
   const value = useMemo(
-    () => ({ ...library, isSaved: (id) => savedIds.has(id), toggleSaved, trackView, clearRecent, clearSaved }),
-    [library, savedIds, toggleSaved, trackView, clearRecent, clearSaved],
+    () => ({
+      ...library,
+      isSaved: (id) => savedIds.has(id),
+      watchingFor: (id) => library.watching.find((a) => a.id === id),
+      toggleSaved, trackView, trackWatch, clearWatching, clearRecent, clearSaved,
+    }),
+    [library, savedIds, toggleSaved, trackView, trackWatch, clearWatching, clearRecent, clearSaved],
   );
 
   return <LibraryContext.Provider value={value}>{children}</LibraryContext.Provider>;

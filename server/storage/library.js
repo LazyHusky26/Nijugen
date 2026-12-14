@@ -4,6 +4,8 @@ import { getProfile } from "./profiles.js";
 
 const MAX_RECENT = 24;
 const MAX_SAVED = 1000;
+const MAX_WATCHING = 24;
+const MAX_SEEN = 2000; // episode numbers remembered per anime
 
 const libraryFile = (profileId) => dataPath("profiles", profileId, "library.json");
 
@@ -43,7 +45,7 @@ export function toSnapshot(input) {
 async function read(profileId) {
   if (!(await getProfile(profileId))) throw new HttpError(404, "Profile not found");
   const data = await readJson(libraryFile(profileId), {});
-  return { saved: data.saved ?? [], recent: data.recent ?? [] };
+  return { saved: data.saved ?? [], recent: data.recent ?? [], watching: data.watching ?? [] };
 }
 
 // Reads, changes and saves in one locked step; returns the new library
@@ -88,4 +90,25 @@ export const clearSaved = (profileId) =>
 export const clearRecent = (profileId) =>
   change(profileId, (library) => {
     library.recent = [];
+  });
+
+// Opening an episode: the anime moves to the front of "Continue watching", remembering the episode and which ones you've opened
+export const markWatching = (profileId, input, episode) => {
+  const anime = toSnapshot(input);
+  if (!Number.isInteger(episode) || episode < 1 || episode > 99999) throw new HttpError(400, "episode must be a positive whole number");
+  return change(profileId, (library) => {
+    const before = library.watching.find((a) => a.id === anime.id);
+    const seen = [...new Set([...(before?.seen ?? []), episode])].sort((a, b) => a - b).slice(-MAX_SEEN);
+    library.watching = [{ ...anime, episode, seen }, ...library.watching.filter((a) => a.id !== anime.id)].slice(0, MAX_WATCHING);
+  });
+};
+
+export const removeWatching = (profileId, animeId) =>
+  change(profileId, (library) => {
+    library.watching = library.watching.filter((a) => a.id !== Number(animeId));
+  });
+
+export const clearWatching = (profileId) =>
+  change(profileId, (library) => {
+    library.watching = [];
   });

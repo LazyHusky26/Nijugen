@@ -5,7 +5,7 @@ import Icon from "../ui/Icon.jsx";
 import Shelf from "./Shelf.jsx";
 
 // A titled row of anime. `seeAll` is a link target; `action` is any extra control beside the title; no `items` shows placeholders
-export default function AnimeSection({ title, items, seeAll, action, noteFor }) {
+export default function AnimeSection({ title, items, seeAll, action, noteFor, linkFor }) {
   return (
     <section className="mb-10">
       <div className="mb-3 flex items-center justify-between gap-4">
@@ -22,7 +22,7 @@ export default function AnimeSection({ title, items, seeAll, action, noteFor }) 
       </div>
       <Shelf>
         {items
-          ? items.map((anime) => <AnimeCard key={anime.id} anime={anime} note={noteFor?.(anime)} />)
+          ? items.map((anime) => <AnimeCard key={anime.id} anime={anime} note={noteFor?.(anime)} to={linkFor?.(anime)} />)
           : Array.from({ length: 10 }, (_, i) => <CardSkeleton key={i} />)}
       </Shelf>
     </section>

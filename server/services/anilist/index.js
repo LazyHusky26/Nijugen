@@ -58,6 +58,15 @@ export async function getFeatured() {
 
 const withoutAdult = (media) => media && !media.isAdult;
 
+// How many episodes can be watched right now: the aired ones for a running show (even with no fixed total), all of them for a finished one
+function episodeCount(anime) {
+  if (anime.status === "NOT_YET_RELEASED") return 0;
+  const total = anime.episodes ?? (anime.status === "FINISHED" ? 1 : Infinity);
+  const aired = anime.nextAiringEpisode ? anime.nextAiringEpisode.episode - 1 : Infinity;
+  const count = Math.min(total, aired);
+  return Number.isFinite(count) ? Math.max(0, count) : 0;
+}
+
 // The anime plus tidy extras: related titles, recommendations, main characters and a trailer link
 export async function getAnime(id) {
   const { Media: media } = await anilistRequest(DETAIL_QUERY, { id });
@@ -75,6 +84,7 @@ export async function getAnime(id) {
 
   return {
     ...anime,
+    episodeCount: episodeCount(anime),
     related,
     recommended,
     characters: characters.edges.map((e) => ({ id: e.node.id, name: e.node.name.full, image: e.node.image.medium, role: e.role })),

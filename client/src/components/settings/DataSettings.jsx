@@ -8,7 +8,7 @@ import { SettingRow, SettingsCard } from "./SettingsCard.jsx";
 
 // Clear this profile's lists or delete the profile; anything permanent asks first
 export default function DataSettings() {
-  const { saved, recent, clearSaved, clearRecent } = useLibrary();
+  const { saved, recent, watching, clearSaved, clearRecent, clearWatching } = useLibrary();
   const { activeProfile, deleteProfile } = useProfile();
   const toast = useToast();
   const [asking, setAsking] = useState(null);
@@ -32,6 +32,9 @@ export default function DataSettings() {
 
   return (
     <SettingsCard title="Your data" description="Everything is stored on this computer.">
+      <SettingRow title="Watch history" description={watching.length ? `${watching.length} anime in Continue watching.` : "Nothing watched yet."} disabled={!watching.length}>
+        <button onClick={run(clearWatching, "Watch history cleared")} disabled={!watching.length} className={btn}>Clear</button>
+      </SettingRow>
       <SettingRow title="Recently viewed" description={recent.length ? `${recent.length} anime in your history.` : "Nothing in your history."} disabled={!recent.length}>
         <button onClick={run(clearRecent, "History cleared")} disabled={!recent.length} className={btn}>Clear</button>
       </SettingRow>

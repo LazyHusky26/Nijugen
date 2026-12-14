@@ -4,6 +4,7 @@ import { useToast } from "../hooks/useToast.js";
 import { btn } from "../lib/styles.js";
 import DataSettings from "../components/settings/DataSettings.jsx";
 import ProfileSettings from "../components/settings/ProfileSettings.jsx";
+import StreamSettings from "../components/settings/StreamSettings.jsx";
 import { SettingRow, SettingsCard } from "../components/settings/SettingsCard.jsx";
 import Segmented from "../components/ui/Segmented.jsx";
 import Switch from "../components/ui/Switch.jsx";
@@ -54,6 +55,8 @@ export default function SettingsPage() {
           </div>
         </SettingRow>
       </SettingsCard>
+
+      <StreamSettings />
 
       <DataSettings />
     </div>

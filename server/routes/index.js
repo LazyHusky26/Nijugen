@@ -8,6 +8,7 @@ import * as library from "./library.js";
 import * as themes from "./themes.js";
 import * as uploads from "./uploads.js";
 import * as effects from "./effects.js";
+import * as stream from "./stream.js";
 
 // Every API endpoint is listed here; ":id" parts become params for the handler
 export const matchRoute = createRouter([
@@ -34,8 +35,16 @@ export const matchRoute = createRouter([
   { method: "POST", path: "/api/profiles/:id/library/recent", handler: library.view },
   { method: "DELETE", path: "/api/profiles/:id/library/recent", handler: library.clearViews },
 
+  { method: "POST", path: "/api/profiles/:id/library/watching", handler: library.watch },
+  { method: "DELETE", path: "/api/profiles/:id/library/watching", handler: library.clearWatched },
+  { method: "DELETE", path: "/api/profiles/:id/library/watching/:animeId", handler: library.unwatch },
+
   { path: "/api/settings", handler: settings.get },
   { method: "PUT", path: "/api/settings", handler: settings.update },
+
+  { path: "/api/stream", handler: stream.get },
+  { method: "PUT", path: "/api/stream", handler: stream.update },
+  { path: "/api/stream/watch", handler: stream.watch },
 
   { path: "/api/themes", handler: themes.list },
   { method: "POST", path: "/api/themes", handler: themes.create },

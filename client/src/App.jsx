@@ -10,6 +10,7 @@ import Loading from "./components/ui/Loading.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import SearchPage from "./pages/SearchPage.jsx";
 import AnimeDetailPage from "./pages/AnimeDetailPage.jsx";
+import WatchPage from "./pages/WatchPage.jsx";
 import MyListPage from "./pages/MyListPage.jsx";
 import ThemesPage from "./pages/ThemesPage.jsx";
 import SettingsPage from "./pages/SettingsPage.jsx";
@@ -32,6 +33,7 @@ function ProfileGate() {
               <Route path="/" element={<HomePage />} />
               <Route path="/search" element={<SearchPage />} />
               <Route path="/anime/:id" element={<AnimeDetailPage />} />
+              <Route path="/watch/:id/:episode" element={<WatchPage />} />
               <Route path="/list" element={<MyListPage />} />
               <Route path="/theme" element={<ThemesPage />} />
               <Route path="/settings" element={<SettingsPage />} />

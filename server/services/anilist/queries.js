@@ -44,6 +44,8 @@ export const DETAIL_QUERY = `
   query ($id: Int) {
     Media(id: $id, type: ANIME) {
       ${CARD_FIELDS}
+      idMal
+      isAdult
       bannerImage
       description(asHtml: false)
       synonyms
