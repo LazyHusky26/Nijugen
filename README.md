@@ -4,7 +4,7 @@ A template for a **local anime streaming site**: browse and search anime, keep a
 
 > **This is a template, not a service.** It runs on your own computer and is never meant to be deployed publicly. It contains **no video source, no provider, and no content**. Anime information comes from AniList's public API; video comes from a link *you* add in Settings, from a source you are allowed to use. Nothing is hosted or distributed by this project.
 
-Nijugen (虹 *niji*, rainbow + 無限 *mugen*, infinite) is the example name and look. Rename it and make it yours ([see below](#making-it-your-own)).
+Nijugen (虹 *niji*, rainbow + 無限 *mugen*, infinite) is the example name and look.
 
 ## What's in it
 
