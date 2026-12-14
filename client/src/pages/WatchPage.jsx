@@ -257,38 +257,43 @@ export default function WatchPage() {
         <div>
           <div className="relative aspect-video overflow-hidden rounded-2xl bg-black/85 shadow-2xl shadow-black/30 ring-1 ring-text/10">{player}</div>
 
-          {/* One bar for everything you do while watching: what's playing, what to pick, where to go next */}
-          <div className="nj-glass mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-2xl p-3 pl-4">
-            <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-widest text-accent">Episode {episode}{count ? ` of ${count}` : ""}</p>
-              <h1 className="truncate text-lg font-semibold tracking-tight md:text-xl">{title || "\u00a0"}</h1>
-              {caughtUp && (
-                <p className="mt-0.5 flex items-center gap-2 text-sm text-muted">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                  Episode {next.episode} airs {timeUntil(next.airingAt)}
-                </p>
-              )}
-            </div>
+          {/* One bar for everything you do while watching: what's playing, what to pick, where to go next.
+              z-10 lifts it (and its open dropdown) above the frosted panels below it */}
+          <div className="relative z-10 mt-4">
+            {/* The frost is its own layer so the open dropdown can blur what is behind it (frosted panels must not nest) */}
+            <div aria-hidden className="nj-glass absolute inset-0 rounded-2xl" />
+            <div className="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3 p-3 pl-4">
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-accent">Episode {episode}{count ? ` of ${count}` : ""}</p>
+                  <h1 className="truncate text-lg font-semibold tracking-tight md:text-xl">{title || "\u00a0"}</h1>
+                  {caughtUp && (
+                    <p className="mt-0.5 flex items-center gap-2 text-sm text-muted">
+                      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                      Episode {next.episode} airs {timeUntil(next.airingAt)}
+                    </p>
+                  )}
+                </div>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-              {pickable.map((insert) => (
-                <InsertPicker
-                  key={`${insert.kind}:${insert.name}`}
-                  insert={insert}
-                  value={insert.options.includes(insert.saved) ? insert.saved : insert.value}
-                  onChange={(value) => choose(insert, value)}
-                />
-              ))}
-              <div className="flex gap-2">
-                <Step to={`/watch/${animeId}/${episode - 1}`} disabled={episode <= 1}>
-                  <Icon name="chevronLeft" size={16} />
-                  Previous
-                </Step>
-                <Step to={`/watch/${animeId}/${episode + 1}`} disabled={!count || episode >= count} primary>
-                  Next
-                  <Icon name="chevronRight" size={16} />
-                </Step>
-              </div>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                  {pickable.map((insert) => (
+                    <InsertPicker
+                      key={`${insert.kind}:${insert.name}`}
+                      insert={insert}
+                      value={insert.options.includes(insert.saved) ? insert.saved : insert.value}
+                      onChange={(value) => choose(insert, value)}
+                    />
+                  ))}
+                  <div className="flex gap-2">
+                    <Step to={`/watch/${animeId}/${episode - 1}`} disabled={episode <= 1}>
+                      <Icon name="chevronLeft" size={16} />
+                      Previous
+                    </Step>
+                    <Step to={`/watch/${animeId}/${episode + 1}`} disabled={!count || episode >= count} primary>
+                      Next
+                      <Icon name="chevronRight" size={16} />
+                    </Step>
+                  </div>
+                </div>
             </div>
           </div>
 
