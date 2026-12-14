@@ -5,9 +5,11 @@ export const FONT_STACKS = {
   rounded: 'ui-rounded, Nunito, "Segoe UI", system-ui, sans-serif',
 };
 
+import { DEFAULT_BRAND, spectrumCss } from "./brand.js";
+
 const VAR_NAMES = [
   "--nj-bg", "--nj-surface", "--nj-text", "--nj-muted", "--nj-accent",
-  "--nj-radius", "--nj-font", "--nj-bg-image", "--nj-bg-blur", "--nj-bg-pos",
+  "--nj-radius", "--nj-font", "--nj-bg-image", "--nj-bg-blur", "--nj-bg-pos", "--nj-rainbow", "--nj-line-opacity",
 ];
 
 export function hexToRgba(hex, alpha) {
@@ -27,6 +29,7 @@ export function buildBackground({ background: bg, colors }) {
 
 // A theme as CSS variables; used on <html> for the real site and on a <div> for previews
 export function themeVars(theme) {
+  const brand = theme.brand ?? DEFAULT_BRAND;
   return {
     "--nj-bg": theme.colors.bg,
     "--nj-surface": theme.colors.surface,
@@ -38,6 +41,8 @@ export function themeVars(theme) {
     "--nj-bg-image": buildBackground(theme),
     "--nj-bg-blur": `${theme.background.blur ?? 0}px`,
     "--nj-bg-pos": theme.background.position ?? "center",
+    "--nj-rainbow": spectrumCss(brand.colors),
+    "--nj-line-opacity": brand.line ? "0.7" : "0",
   };
 }
 

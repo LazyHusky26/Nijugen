@@ -11,6 +11,7 @@ export default function Layout() {
   const { pathname } = useLocation();
   const { theme } = useTheme();
   const { prefs } = usePreferences();
+  const showEffects = prefs.effects && (prefs.effectsScope === "all" || pathname === "/");
 
   // A new page starts at the top
   useEffect(() => {
@@ -19,9 +20,10 @@ export default function Layout() {
 
   return (
     <>
-      {/* Never catches clicks; sits behind the page, or over it (above the navbar, below the save bar and toasts) when the theme asks */}
-      {prefs.effects && (
-        <div aria-hidden className={`pointer-events-none fixed inset-0 ${theme.effect.overlay ? "z-[15]" : "-z-10"}`}>
+      {/* Never catches clicks. Behind the page by default (z -1, after the background layer in body::before so a gradient or image doesn't cover it),
+          or over it (above the navbar, below the save bar and toasts) when the theme asks */}
+      {showEffects && (
+        <div aria-hidden className={`pointer-events-none fixed inset-0 ${theme.effect.overlay ? "z-[15]" : "z-[-1]"}`}>
           <BackgroundEffects effect={theme.effect} quality={prefs.effectsQuality} />
         </div>
       )}

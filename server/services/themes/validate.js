@@ -10,6 +10,8 @@ const EFFECT_PRESETS = ["none", "sakura", "snow", "fire", "custom"]; // keep in 
 const ANCHORS = ["top", "middle", "bottom"];
 const SHAPES = ["petal", "dot", "streak", "glow"];
 const MAX_LAYERS = 3;
+const LOGOS = ["spectrum", "accent", "text"];
+const WORDMARKS = ["text", "accent", "spectrum", "letters"];
 const COLOR_KEYS = ["bg", "surface", "text", "muted", "accent"];
 
 const bad = (msg) => new HttpError(400, `Invalid theme: ${msg}`);
@@ -33,6 +35,11 @@ function bool(value, label) {
 function colorList(value, label) {
   if (!Array.isArray(value) || value.length < 1 || value.length > 4) throw bad(`${label} needs 1 to 4 colors`);
   return value.map((color, i) => hex(color, `${label}[${i}]`));
+}
+
+function spectrum(value) {
+  if (!Array.isArray(value) || value.length < 2 || value.length > 8) throw bad("brand.colors needs 2 to 8 colors");
+  return value.map((color, i) => hex(color, `brand.colors[${i}]`));
 }
 
 // A min/max pair may arrive in either order
@@ -96,6 +103,13 @@ export function validateEffect(input) {
 }
 
 // Rebuilds the theme from checked values only, so nothing unexpected ever reaches the CSS
+function validateBrand(input) {
+  const brand = { ...DEFAULT_THEME.brand, ...(input && typeof input === "object" ? input : {}) };
+  if (!LOGOS.includes(brand.logo)) throw bad(`brand.logo must be one of ${LOGOS.join(", ")}`);
+  if (!WORDMARKS.includes(brand.wordmark)) throw bad(`brand.wordmark must be one of ${WORDMARKS.join(", ")}`);
+  return { colors: spectrum(brand.colors), line: bool(brand.line, "brand.line"), logo: brand.logo, wordmark: brand.wordmark };
+}
+
 export function validateTheme(input) {
   if (!input || typeof input !== "object") throw bad("expected an object");
 
@@ -120,6 +134,7 @@ export function validateTheme(input) {
       position: bg.position,
     },
     effect: validateEffect(input.effect),
+    brand: validateBrand(input.brand),
     font: input.font ?? DEFAULT_THEME.font,
     radius: number(input.radius ?? DEFAULT_THEME.radius, "radius", 0, 32),
   };

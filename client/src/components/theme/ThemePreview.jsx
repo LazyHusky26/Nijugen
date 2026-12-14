@@ -1,30 +1,31 @@
 import { themeVars } from "../../lib/theme.js";
 import BackgroundEffects from "../effects/BackgroundEffects.jsx";
+import BrandMark from "../brand/BrandMark.jsx";
 import PreviewHome from "./PreviewHome.jsx";
 
 const SWATCH_DEPTHS = [135, 175, 215];
 
-// Small thumbnail used in the theme rail
-function Thumbnail() {
+// Small thumbnail used in the theme rail: the same pieces as the real home page, tiny
+function Thumbnail({ brand }) {
   return (
-    <>
-      <div className="flex items-center gap-2 border-b border-text/10 bg-bg/90 px-2 py-1.5">
-        <span className="text-[10px] font-bold text-accent">Nijugen</span>
-        <span className="h-3 flex-1 rounded bg-surface" />
+    <div className="p-2">
+      <div className="nj-glass relative flex items-center gap-1.5 overflow-hidden rounded-md px-1.5 py-1">
+        <BrandMark brand={brand} size={13} />
+        <span className="h-2 flex-1 rounded bg-text/10" />
+        <span className="h-2.5 w-2.5 rounded-full bg-accent" />
+        <span className="nj-rainbow-bg nj-brand-line absolute inset-x-0 bottom-0 h-px" />
       </div>
-      <div className="p-2">
-        <div className="grid grid-cols-3 gap-1.5">
-          {SWATCH_DEPTHS.map((angle) => (
-            <div
-              key={angle}
-              className="aspect-[2/3] rounded-md"
-              style={{ backgroundImage: `linear-gradient(${angle}deg, var(--nj-accent), var(--nj-surface))` }}
-            />
-          ))}
-        </div>
-        <span className="mt-2 block h-4 w-14 rounded-md bg-accent" />
+      <div className="relative mt-1.5 h-9 overflow-hidden rounded-md ring-1 ring-text/10" style={{ backgroundImage: "linear-gradient(150deg, var(--nj-accent), var(--nj-surface))" }}>
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-bg via-bg/60 to-transparent" />
+        <span className="nj-rainbow-bg absolute left-1.5 top-1.5 h-[3px] w-6 rounded-full" />
+        <span className="absolute bottom-1.5 left-1.5 h-1.5 w-8 rounded-full bg-text/70" />
       </div>
-    </>
+      <div className="mt-1.5 grid grid-cols-4 gap-1">
+        {SWATCH_DEPTHS.concat(95).map((angle) => (
+          <div key={angle} className="aspect-[2/3] rounded" style={{ backgroundImage: `linear-gradient(${angle}deg, var(--nj-accent), var(--nj-surface))` }} />
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -56,7 +57,7 @@ export default function ThemePreview({ theme, compact = false, covers, animate =
           <BackgroundEffects effect={theme.effect} quality={quality} />
         </div>
       )}
-      {compact ? <Thumbnail /> : <PreviewHome covers={covers} />}
+      {compact ? <Thumbnail brand={theme.brand} /> : <PreviewHome covers={covers} brand={theme.brand} />}
     </div>
   );
 }

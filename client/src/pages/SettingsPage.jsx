@@ -29,6 +29,16 @@ export default function SettingsPage() {
         <SettingRow title="Background effects" description="Show the animated effect from your theme.">
           <Switch label="Background effects" checked={prefs.effects} onChange={(effects) => update({ effects })} />
         </SettingRow>
+        <SettingRow title="Show effects on" description="Every page, or just the home page." disabled={!prefs.effects}>
+          <div className="w-48">
+            <Segmented
+              label="Show effects on"
+              options={[["all", "Every page"], ["home", "Home only"]]}
+              value={prefs.effectsScope}
+              onChange={(effectsScope) => update({ effectsScope })}
+            />
+          </div>
+        </SettingRow>
         <SettingRow
           title="Effect quality"
           description="Low draws fewer particles at a lower frame rate, which helps on slower computers."

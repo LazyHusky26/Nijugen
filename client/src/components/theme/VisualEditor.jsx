@@ -1,3 +1,4 @@
+import { spectrumCss } from "../../lib/brand.js";
 import { EFFECT_LIST } from "../../lib/effects/presets.js";
 import { titleCase } from "../../lib/anime.js";
 import Section from "../ui/Section.jsx";
@@ -6,6 +7,7 @@ import ColorField from "./ColorField.jsx";
 import ContrastNotes from "./ContrastNotes.jsx";
 import BackgroundEditor from "./BackgroundEditor.jsx";
 import FontPicker from "./FontPicker.jsx";
+import BrandEditor from "./BrandEditor.jsx";
 import EffectEditor from "./EffectEditor.jsx";
 
 const COLOR_LABELS = {
@@ -44,6 +46,13 @@ export default function VisualEditor({ theme, onChange }) {
 
       <Section title="Effects" hint={effectLabel}>
         <EffectEditor theme={theme} onChange={(effect) => onChange({ ...theme, effect })} />
+      </Section>
+
+      <Section
+        title="Brand"
+        hint={<span className="h-2 w-14 rounded-full" style={{ backgroundImage: spectrumCss(theme.brand.colors) }} />}
+      >
+        <BrandEditor brand={theme.brand} accent={theme.colors.accent} onChange={(brand) => onChange({ ...theme, brand })} />
       </Section>
 
       <Section title="Type" hint={titleCase(theme.font)}>

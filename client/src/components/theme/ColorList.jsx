@@ -1,8 +1,8 @@
-// Up to four colors for a layer; the layer picks among them at random
-export default function ColorList({ colors, onChange }) {
+// A row of editable colors; `min`/`max` bound how many there can be
+export default function ColorList({ colors, onChange, label = "Colors", min = 1, max = 4 }) {
   return (
     <div className="flex flex-wrap items-center gap-2 py-1.5">
-      <span className="mr-auto text-sm">Colors</span>
+      <span className="mr-auto text-sm">{label}</span>
       {colors.map((color, i) => (
         <span key={i} className="group relative">
           <label className="block h-7 w-7 cursor-pointer overflow-hidden rounded-md border border-text/20" style={{ backgroundColor: color }}>
@@ -14,7 +14,7 @@ export default function ColorList({ colors, onChange }) {
               className="h-full w-full cursor-pointer opacity-0"
             />
           </label>
-          {colors.length > 1 && (
+          {colors.length > min && (
             <button
               onClick={() => onChange(colors.filter((_, j) => j !== i))}
               aria-label={`Remove color ${i + 1}`}
@@ -25,7 +25,7 @@ export default function ColorList({ colors, onChange }) {
           )}
         </span>
       ))}
-      {colors.length < 4 && (
+      {colors.length < max && (
         <button
           onClick={() => onChange([...colors, colors[colors.length - 1]])}
           aria-label="Add a color"
