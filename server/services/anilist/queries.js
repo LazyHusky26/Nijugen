@@ -36,6 +36,16 @@ export const DETAIL_QUERY = `
       genres
       studios(isMain: true) { nodes { name } }
       nextAiringEpisode { episode airingAt }
+      trailer { id site }
+      relations {
+        edges { relationType(version: 2) node { ${CARD_FIELDS} type isAdult } }
+      }
+      recommendations(perPage: 14, sort: RATING_DESC) {
+        nodes { rating mediaRecommendation { ${CARD_FIELDS} isAdult } }
+      }
+      characters(perPage: 12, sort: [ROLE, RELEVANCE]) {
+        edges { role node { id name { full } image { medium } } }
+      }
     }
   }
 `;

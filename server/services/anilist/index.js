@@ -35,7 +35,31 @@ export async function listAnime({ list, q, genres, format, year, season, status,
   return data.Page;
 }
 
+// Related titles in the order people care about (story order first)
+const RELATION_ORDER = ["PREQUEL", "SEQUEL", "PARENT", "SIDE_STORY", "SPIN_OFF", "ALTERNATIVE", "SUMMARY", "CHARACTER", "OTHER"];
+
+const withoutAdult = (media) => media && !media.isAdult;
+
+// The anime plus tidy extras: related titles, recommendations, main characters and a trailer link
 export async function getAnime(id) {
-  const data = await anilistRequest(DETAIL_QUERY, { id });
-  return data.Media;
+  const { Media: media } = await anilistRequest(DETAIL_QUERY, { id });
+  const { relations, recommendations, characters, trailer, ...anime } = media;
+
+  const related = relations.edges
+    .filter((e) => e.node.type === "ANIME" && withoutAdult(e.node) && RELATION_ORDER.includes(e.relationType))
+    .sort((a, b) => RELATION_ORDER.indexOf(a.relationType) - RELATION_ORDER.indexOf(b.relationType))
+    .map((e) => ({ ...e.node, relationType: e.relationType }));
+
+  const recommended = recommendations.nodes
+    .filter((n) => n.rating > 0 && withoutAdult(n.mediaRecommendation))
+    .map((n) => n.mediaRecommendation)
+    .slice(0, 12);
+
+  return {
+    ...anime,
+    related,
+    recommended,
+    characters: characters.edges.map((e) => ({ id: e.node.id, name: e.node.name.full, image: e.node.image.medium, role: e.role })),
+    trailerUrl: trailer?.site === "youtube" && /^[\w-]{6,20}$/.test(trailer.id) ? `https://www.youtube.com/watch?v=${trailer.id}` : null,
+  };
 }

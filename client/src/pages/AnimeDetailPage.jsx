@@ -3,9 +3,17 @@ import { useParams } from "react-router-dom";
 import { useFetch } from "../hooks/useFetch.js";
 import { useLibrary } from "../hooks/useLibrary.js";
 import SaveButton from "../components/anime/SaveButton.jsx";
+import AnimeSection from "../components/anime/AnimeSection.jsx";
+import CharacterList from "../components/anime/CharacterList.jsx";
+import { btn } from "../lib/styles.js";
 import { displayTitle, stripHtml, titleCase } from "../lib/anime.js";
 import Loading from "../components/ui/Loading.jsx";
 import ErrorMessage from "../components/ui/ErrorMessage.jsx";
+
+const RELATION_LABELS = {
+  PREQUEL: "Prequel", SEQUEL: "Sequel", PARENT: "Main story", SIDE_STORY: "Side story", SPIN_OFF: "Spin-off",
+  ALTERNATIVE: "Alternative", SUMMARY: "Recap", CHARACTER: "Same characters", OTHER: "Related",
+};
 
 export default function AnimeDetailPage() {
   const { id } = useParams();
@@ -22,6 +30,7 @@ export default function AnimeDetailPage() {
   if (!anime) return null;
 
   const title = displayTitle(anime.title);
+  const relationLabel = Object.fromEntries(anime.related.map((r) => [r.id, RELATION_LABELS[r.relationType]]));
   const facts = [
     titleCase(anime.format),
     titleCase(anime.status),
@@ -56,8 +65,13 @@ export default function AnimeDetailPage() {
             </p>
           )}
 
-          <div className="mt-4">
+          <div className="mt-4 flex flex-wrap gap-2">
             <SaveButton anime={anime} />
+            {anime.trailerUrl && (
+              <a href={anime.trailerUrl} target="_blank" rel="noopener noreferrer" className={`${btn} inline-block`}>
+                Watch trailer ↗
+              </a>
+            )}
           </div>
 
           <div className="mt-4 flex flex-wrap gap-2">
@@ -70,6 +84,12 @@ export default function AnimeDetailPage() {
             {stripHtml(anime.description) || "No description available."}
           </p>
         </div>
+      </div>
+
+      <div className="mt-10">
+        {anime.characters.length > 0 && <CharacterList characters={anime.characters} />}
+        {anime.related.length > 0 && <AnimeSection title="Related" items={anime.related} noteFor={(a) => relationLabel[a.id]} />}
+        {anime.recommended.length > 0 && <AnimeSection title="You might also like" items={anime.recommended} />}
       </div>
     </article>
   );
