@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Theme values live here as CSS variables; the theme editor will change these later */
+:root {
+  --nj-bg: #0f0f14;
+  --nj-surface: #1a1a24;
+  --nj-text: #f2f2f7;
+  --nj-muted: #9a9ab0;
+  --nj-accent: #8b5cf6;
+}
+
+/* Lets Tailwind classes like bg-bg and text-accent use the variables above */
+@theme inline {
+  --color-bg: var(--nj-bg);
+  --color-surface: var(--nj-surface);
+  --color-text: var(--nj-text);
+  --color-muted: var(--nj-muted);
+  --color-accent: var(--nj-accent);
+}
+
+body {
+  background: var(--nj-bg);
+  color: var(--nj-text);
+}
