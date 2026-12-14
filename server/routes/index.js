@@ -4,6 +4,7 @@ import * as anime from "./anime.js";
 import * as profiles from "./profiles.js";
 import * as settings from "./settings.js";
 import * as preferences from "./preferences.js";
+import * as library from "./library.js";
 import * as themes from "./themes.js";
 import * as uploads from "./uploads.js";
 import * as effects from "./effects.js";
@@ -22,6 +23,12 @@ export const matchRoute = createRouter([
   { method: "PUT", path: "/api/profiles/:id/theme", handler: themes.setActive },
   { path: "/api/profiles/:id/preferences", handler: preferences.get },
   { method: "PUT", path: "/api/profiles/:id/preferences", handler: preferences.update },
+
+  { path: "/api/profiles/:id/library", handler: library.get },
+  { method: "POST", path: "/api/profiles/:id/library/saved", handler: library.save },
+  { method: "DELETE", path: "/api/profiles/:id/library/saved/:animeId", handler: library.unsave },
+  { method: "POST", path: "/api/profiles/:id/library/recent", handler: library.view },
+  { method: "DELETE", path: "/api/profiles/:id/library/recent", handler: library.clearViews },
 
   { path: "/api/settings", handler: settings.get },
   { method: "PUT", path: "/api/settings", handler: settings.update },

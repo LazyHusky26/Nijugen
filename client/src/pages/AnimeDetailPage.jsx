@@ -1,5 +1,8 @@
+import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { useFetch } from "../hooks/useFetch.js";
+import { useLibrary } from "../hooks/useLibrary.js";
+import SaveButton from "../components/anime/SaveButton.jsx";
 import { displayTitle, stripHtml, titleCase } from "../lib/anime.js";
 import Loading from "../components/ui/Loading.jsx";
 import ErrorMessage from "../components/ui/ErrorMessage.jsx";
@@ -7,6 +10,12 @@ import ErrorMessage from "../components/ui/ErrorMessage.jsx";
 export default function AnimeDetailPage() {
   const { id } = useParams();
   const { data: anime, loading, error } = useFetch(`/anime/${id}`);
+  const { trackView } = useLibrary();
+
+  // Opening an anime adds it to "Recently viewed"
+  useEffect(() => {
+    if (anime) trackView(anime);
+  }, [anime, trackView]);
 
   if (loading) return <Loading />;
   if (error) return <ErrorMessage error={error} />;
@@ -46,6 +55,10 @@ export default function AnimeDetailPage() {
               {new Date(anime.nextAiringEpisode.airingAt * 1000).toLocaleString()}
             </p>
           )}
+
+          <div className="mt-4">
+            <SaveButton anime={anime} />
+          </div>
 
           <div className="mt-4 flex flex-wrap gap-2">
             {anime.genres.map((g) => (

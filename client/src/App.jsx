@@ -3,12 +3,14 @@ import { ProfileProvider } from "./context/ProfileContext.jsx";
 import { ToastProvider } from "./context/ToastContext.jsx";
 import { ThemeProvider } from "./context/ThemeContext.jsx";
 import { PreferencesProvider } from "./context/PreferencesContext.jsx";
+import { LibraryProvider } from "./context/LibraryContext.jsx";
 import { useProfile } from "./hooks/useProfile.js";
 import Layout from "./components/layout/Layout.jsx";
 import Loading from "./components/ui/Loading.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import SearchPage from "./pages/SearchPage.jsx";
 import AnimeDetailPage from "./pages/AnimeDetailPage.jsx";
+import MyListPage from "./pages/MyListPage.jsx";
 import ThemesPage from "./pages/ThemesPage.jsx";
 import SettingsPage from "./pages/SettingsPage.jsx";
 import ProfilePickerPage from "./pages/ProfilePickerPage.jsx";
@@ -24,16 +26,19 @@ function ProfileGate() {
     // Keyed by profile so switching profiles reloads that person's preferences and theme
     <PreferencesProvider key={activeProfile.id} profileId={activeProfile.id}>
       <ThemeProvider profileId={activeProfile.id}>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/search" element={<SearchPage />} />
-            <Route path="/anime/:id" element={<AnimeDetailPage />} />
-            <Route path="/theme" element={<ThemesPage />} />
-            <Route path="/settings" element={<SettingsPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Route>
-        </Routes>
+        <LibraryProvider profileId={activeProfile.id}>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/search" element={<SearchPage />} />
+              <Route path="/anime/:id" element={<AnimeDetailPage />} />
+              <Route path="/list" element={<MyListPage />} />
+              <Route path="/theme" element={<ThemesPage />} />
+              <Route path="/settings" element={<SettingsPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Route>
+          </Routes>
+        </LibraryProvider>
       </ThemeProvider>
     </PreferencesProvider>
   );

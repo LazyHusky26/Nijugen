@@ -31,6 +31,9 @@ export default function Navbar() {
         <Link to="/search" className="text-sm text-muted hover:text-text">
           Browse
         </Link>
+        <Link to="/list" className="text-sm text-muted hover:text-text">
+          My List
+        </Link>
         <Link to="/theme" className="text-sm text-muted hover:text-text">
           Theme
         </Link>
