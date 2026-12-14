@@ -18,7 +18,9 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-10 px-3 pt-3">
       <div className="relative mx-auto max-w-7xl">
-        <div aria-hidden className="nj-glass absolute inset-0 rounded-xl shadow-lg shadow-black/10" />
+        <div aria-hidden className="nj-glass absolute inset-0 overflow-hidden rounded-xl shadow-lg shadow-black/10">
+          <div className="nj-rainbow-bg absolute inset-x-0 bottom-0 h-px opacity-70" />
+        </div>
 
         <div className="relative flex items-center gap-2 px-3 py-2 md:gap-3">
           <Logo />

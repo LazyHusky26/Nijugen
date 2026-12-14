@@ -16,7 +16,7 @@ export default function NavLinks({ onNavigate, className = "" }) {
           to={to}
           onClick={onNavigate}
           className={({ isActive }) =>
-            `rounded-lg px-3 py-1.5 text-sm transition-colors ${isActive ? "bg-text/10 text-text" : "text-muted hover:bg-text/5 hover:text-text"}`
+            `rounded-lg px-3 py-1.5 text-sm transition-colors ${isActive ? "nj-nav-active bg-text/10 text-text" : "text-muted hover:bg-text/5 hover:text-text"}`
           }
         >
           {label}

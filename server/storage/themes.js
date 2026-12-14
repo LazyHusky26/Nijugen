@@ -1,9 +1,11 @@
 import { readdir } from "node:fs/promises";
 import { HttpError } from "../lib/errors.js";
 import { BUILT_IN_THEMES, DEFAULT_THEME, DEFAULT_THEME_ID } from "../services/themes/presets.js";
+import { STARTER_THEMES } from "../services/themes/starters.js";
 import { validateTheme } from "../services/themes/validate.js";
 import { dataPath, readJson, writeJson, removeFile } from "./files.js";
 import { getProfile, listProfiles, updateProfile } from "./profiles.js";
+import { getSettings, updateSettings } from "./settings.js";
 import { uploadPath } from "./uploads.js";
 
 const ID_PATTERN = /^[a-f0-9-]{36}$/;
@@ -36,10 +38,37 @@ async function readUserThemes() {
   return saved.filter(Boolean).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
 }
 
-// Built-in themes first, then the user's saved ones
-export async function listThemes() {
+// Built-in themes first, then the user's saved ones (without the first-run seeding below)
+async function listAll() {
   const user = (await readUserThemes()).map((t) => ({ ...t, theme: normalize(t.theme), builtIn: false }));
   return [...BUILT_IN_THEMES.map((t) => ({ ...t, builtIn: true })), ...user];
+}
+
+// Adds the starter themes the first time ever, then remembers it, so deleting one keeps it deleted.
+// Requests can arrive together, so they share one seeding run
+let seeding = null;
+function ensureStarters() {
+  seeding ??= seedStarters().catch((err) => {
+    seeding = null;
+    throw err;
+  });
+  return seeding;
+}
+
+async function seedStarters() {
+  if ((await getSettings()).startersSeeded) return;
+  const taken = (await listAll()).map((t) => t.name);
+  for (const starter of STARTER_THEMES) {
+    const saved = { id: crypto.randomUUID(), name: uniqueName(starter.name, taken), theme: validateTheme(starter.theme), createdAt: new Date().toISOString() };
+    taken.push(saved.name);
+    await writeJson(themeFile(saved.id), saved);
+  }
+  await updateSettings({ startersSeeded: true });
+}
+
+export async function listThemes() {
+  await ensureStarters();
+  return listAll();
 }
 
 export async function getTheme(id) {

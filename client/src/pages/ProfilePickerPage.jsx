@@ -22,10 +22,10 @@ export default function ProfilePickerPage() {
 
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center gap-10 overflow-hidden px-4 py-12">
-      <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-[28rem] w-[44rem] max-w-full -translate-x-1/2 rounded-full bg-accent/20 blur-[110px]" />
+      <div aria-hidden className="nj-rainbow-bg pointer-events-none absolute left-1/2 top-[-6rem] h-[22rem] w-[52rem] max-w-full -translate-x-1/2 rounded-full opacity-25 blur-[110px]" />
 
       <div className="nj-slide-up relative flex flex-col items-center gap-2 text-center">
-        <p className="text-sm font-semibold uppercase tracking-[0.3em] text-accent">Nijugen</p>
+        <p className="nj-rainbow-text text-sm font-semibold uppercase tracking-[0.3em]">Nijugen</p>
         <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
           {creating ? (profiles.length ? "New profile" : "Make your profile") : managing ? "Manage profiles" : "Who's watching?"}
         </h1>

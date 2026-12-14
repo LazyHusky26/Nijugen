@@ -25,9 +25,9 @@ export default function FeaturedHero() {
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent" />
 
       <div className={`relative flex flex-col justify-end gap-3.5 p-6 md:max-w-2xl md:p-10 ${HEIGHT}`}>
-        <p className="nj-slide-up flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent" style={rise(0)}>
-          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-          Trending now
+        <p className="nj-slide-up flex items-center gap-2 text-xs font-semibold uppercase tracking-widest" style={rise(0)}>
+          <span className="nj-rainbow-bg h-1.5 w-6 rounded-full" />
+          <span className="nj-rainbow-text">Trending now</span>
         </p>
         <h1 className="nj-slide-up line-clamp-2 text-4xl font-bold leading-[1.05] tracking-tight md:text-5xl" style={rise(1)}>{title}</h1>
         <p className="nj-slide-up flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-text/80" style={rise(2)}>
