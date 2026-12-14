@@ -12,11 +12,11 @@ const CARD_FIELDS = `
 // One flexible list query: trending, popular, seasonal and search all use it
 export const LIST_QUERY = `
   query ($page: Int, $perPage: Int, $sort: [MediaSort], $search: String,
-         $genre: String, $format: MediaFormat, $season: MediaSeason, $seasonYear: Int) {
+         $genres: [String], $format: MediaFormat, $season: MediaSeason, $seasonYear: Int, $status: MediaStatus) {
     Page(page: $page, perPage: $perPage) {
       pageInfo { currentPage hasNextPage }
       media(type: ANIME, isAdult: false, sort: $sort, search: $search,
-            genre: $genre, format: $format, season: $season, seasonYear: $seasonYear) {
+            genre_in: $genres, format: $format, season: $season, seasonYear: $seasonYear, status: $status) {
         ${CARD_FIELDS}
       }
     }
