@@ -15,7 +15,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-10 border-b border-white/10 bg-bg/90 backdrop-blur">
+    <header className="sticky top-0 z-10 border-b border-text/10 bg-bg/90 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center gap-6 px-4 py-3">
         <Link to="/" className="text-2xl font-bold text-accent">
           Nijugen
@@ -30,6 +30,9 @@ export default function Navbar() {
         </form>
         <Link to="/search" className="text-sm text-muted hover:text-text">
           Browse
+        </Link>
+        <Link to="/theme" className="text-sm text-muted hover:text-text">
+          Theme
         </Link>
         <button
           onClick={() => selectProfile(null)}
