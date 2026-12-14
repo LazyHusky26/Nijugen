@@ -10,7 +10,7 @@ const VAR_NAMES = [
   "--nj-radius", "--nj-font", "--nj-bg-image", "--nj-bg-blur", "--nj-bg-pos",
 ];
 
-function hexToRgba(hex, alpha) {
+export function hexToRgba(hex, alpha) {
   const n = parseInt(hex.slice(1), 16);
   return `rgba(${n >> 16}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
 }

@@ -1,4 +1,5 @@
-const background = { type: "solid", from: "#0f0f14", to: "#1a1a24", angle: 180, image: null, overlay: 40, blur: 0, position: "center", effect: "none" };
+const background = { type: "solid", from: "#0f0f14", to: "#1a1a24", angle: 180, image: null, overlay: 40, blur: 0, position: "center" };
+const effect = { preset: "none", amount: 100, speed: 100, size: 100, color: null, overlay: false, layers: [] };
 
 // The only built-in themes; users build everything else themselves
 export const BUILT_IN_THEMES = [
@@ -8,6 +9,7 @@ export const BUILT_IN_THEMES = [
     theme: {
       colors: { bg: "#0f0f14", surface: "#1a1a24", text: "#f2f2f7", muted: "#9a9ab0", accent: "#8b5cf6" },
       background,
+      effect,
       font: "sans",
       radius: 8,
     },
@@ -18,6 +20,7 @@ export const BUILT_IN_THEMES = [
     theme: {
       colors: { bg: "#f7f7fb", surface: "#ffffff", text: "#1a1a24", muted: "#6b6b80", accent: "#7c3aed" },
       background: { ...background, from: "#f7f7fb", to: "#ffffff" },
+      effect,
       font: "sans",
       radius: 8,
     },

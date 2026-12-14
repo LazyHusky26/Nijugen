@@ -1,4 +1,5 @@
 import { themeVars } from "../../lib/theme.js";
+import BackgroundEffects from "../effects/BackgroundEffects.jsx";
 import PreviewHome from "./PreviewHome.jsx";
 
 const SWATCH_DEPTHS = [135, 175, 215];
@@ -28,7 +29,7 @@ function Thumbnail() {
 }
 
 // The theme applied to this box only (as CSS variables), so it never touches the real page
-export default function ThemePreview({ theme, compact = false, covers }) {
+export default function ThemePreview({ theme, compact = false, covers, animate = false, quality }) {
   return (
     <div
       style={{
@@ -50,6 +51,11 @@ export default function ThemePreview({ theme, compact = false, covers }) {
           transform: "scale(1.1)",
         }}
       />
+      {animate && (
+        <div aria-hidden className={`pointer-events-none absolute inset-0 ${theme.effect.overlay ? "z-10" : "-z-10"}`}>
+          <BackgroundEffects effect={theme.effect} quality={quality} />
+        </div>
+      )}
       {compact ? <Thumbnail /> : <PreviewHome covers={covers} />}
     </div>
   );

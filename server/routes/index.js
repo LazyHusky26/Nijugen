@@ -3,8 +3,10 @@ import { health } from "./health.js";
 import * as anime from "./anime.js";
 import * as profiles from "./profiles.js";
 import * as settings from "./settings.js";
+import * as preferences from "./preferences.js";
 import * as themes from "./themes.js";
 import * as uploads from "./uploads.js";
+import * as effects from "./effects.js";
 
 // Every API endpoint is listed here; ":id" parts become params for the handler
 export const matchRoute = createRouter([
@@ -18,6 +20,8 @@ export const matchRoute = createRouter([
   { method: "DELETE", path: "/api/profiles/:id", handler: profiles.remove },
   { path: "/api/profiles/:id/theme", handler: themes.getActive },
   { method: "PUT", path: "/api/profiles/:id/theme", handler: themes.setActive },
+  { path: "/api/profiles/:id/preferences", handler: preferences.get },
+  { method: "PUT", path: "/api/profiles/:id/preferences", handler: preferences.update },
 
   { path: "/api/settings", handler: settings.get },
   { method: "PUT", path: "/api/settings", handler: settings.update },
@@ -29,6 +33,8 @@ export const matchRoute = createRouter([
   { method: "PUT", path: "/api/themes/:id", handler: themes.update },
   { method: "DELETE", path: "/api/themes/:id", handler: themes.remove },
   { path: "/api/themes/:id/export", handler: themes.exportOne },
+
+  { method: "POST", path: "/api/effects/validate", handler: effects.validate },
 
   { method: "POST", path: "/api/uploads", handler: uploads.create },
   { path: "/api/uploads/:file", handler: uploads.serve },

@@ -3,7 +3,12 @@ import { btn } from "../../lib/styles.js";
 import Modal from "../ui/Modal.jsx";
 
 // Drop a theme file or click to choose one; `onImport(file)` throws to show an error here
-export default function ImportDialog({ onImport, onClose }) {
+export default function ImportDialog({
+  onImport,
+  onClose,
+  title = "Import a theme",
+  hint = "Pick a theme file someone exported from Nijugen.",
+}) {
   const [error, setError] = useState(null);
   const [dragging, setDragging] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -23,10 +28,10 @@ export default function ImportDialog({ onImport, onClose }) {
   }
 
   return (
-    <Modal title="Import a theme" onClose={onClose}>
+    <Modal title={title} onClose={onClose}>
       {(close) => (
         <>
-          <p className="mt-2 text-sm text-muted">Pick a theme file someone exported from Nijugen.</p>
+          <p className="mt-2 text-sm text-muted">{hint}</p>
           <label
             onDragOver={(e) => {
               e.preventDefault();

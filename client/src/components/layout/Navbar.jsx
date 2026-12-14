@@ -34,6 +34,9 @@ export default function Navbar() {
         <Link to="/theme" className="text-sm text-muted hover:text-text">
           Theme
         </Link>
+        <Link to="/settings" className="text-sm text-muted hover:text-text">
+          Settings
+        </Link>
         <button
           onClick={() => selectProfile(null)}
           title={`${activeProfile.name} (click to switch profile)`}
