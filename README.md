@@ -169,3 +169,7 @@ To add a page, create it in `client/src/pages/` and add a route in `client/src/A
 
 - Anime data, covers and images come from the public [AniList](https://anilist.co) GraphQL API. Nijugen isn't affiliated with AniList; follow their terms of use.
 - It's built for personal, local use. If you ever put it anywhere other people can reach, you'd need to add things this project deliberately leaves out, like accounts and authentication.
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).
