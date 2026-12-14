@@ -22,7 +22,21 @@ Nijugen (虹 *niji*, rainbow + 無限 *mugen*, infinite) is the example name and
 
 That's it. There is no database to install.
 
-## Run it
+## Easy start
+
+Install [Bun](https://bun.sh) once, then:
+
+- **Windows:** double-click `start.bat`.
+- **Mac:** double-click `start.command`. If macOS says it can't be opened, right-click it, choose Open, then confirm once. If nothing happens, run `chmod +x start.command` in a terminal first.
+- **Linux:** run `sh start.sh` in a terminal.
+
+The first start installs what it needs, then the site opens in your browser at **http://localhost:3001**. Later starts are quicker. If it's already running, it just opens the browser.
+
+**To stop it,** close the black window (Mac and Linux: press Ctrl+C), or press **Quit** at the bottom of the Settings page. Closing the browser tab does not stop it.
+
+If something goes wrong, the window stays open and says what happened. The install and build messages are only kept (as `install.log` and `build.log`) when a step fails.
+
+## Run it for development
 
 ```bash
 bun install
@@ -113,6 +127,7 @@ client/                 React 19 app (Vite, Tailwind v4, React Router)
   src/components/       UI by area: anime, layout, theme, settings, ui, ...
   src/context/          Profile, preferences, theme and library state
   src/lib/              Helpers (theme variables, effects engine, formatting)
+start.bat, start.command, start.sh   Double-click / one-command start (build, run, open the browser)
 server/                 Bun server, no framework
   routes/               API endpoints; the full list is in routes/index.js
   services/anilist/     AniList GraphQL queries and shaping

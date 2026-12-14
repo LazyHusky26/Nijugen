@@ -9,10 +9,12 @@ import * as themes from "./themes.js";
 import * as uploads from "./uploads.js";
 import * as effects from "./effects.js";
 import * as stream from "./stream.js";
+import { quit } from "./quit.js";
 
 // Every API endpoint is listed here; ":id" parts become params for the handler
 export const matchRoute = createRouter([
   { path: "/api/health", handler: health },
+  { method: "POST", path: "/api/quit", handler: quit },
 
   { path: "/api/genres", handler: anime.genres },
   { path: "/api/anime", handler: anime.list },

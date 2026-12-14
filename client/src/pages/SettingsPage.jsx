@@ -3,6 +3,7 @@ import { usePreferences } from "../hooks/usePreferences.js";
 import { useToast } from "../hooks/useToast.js";
 import { btn } from "../lib/styles.js";
 import DataSettings from "../components/settings/DataSettings.jsx";
+import QuitSettings from "../components/settings/QuitSettings.jsx";
 import ProfileSettings from "../components/settings/ProfileSettings.jsx";
 import StreamSettings from "../components/settings/StreamSettings.jsx";
 import { SettingRow, SettingsCard } from "../components/settings/SettingsCard.jsx";
@@ -59,6 +60,8 @@ export default function SettingsPage() {
       <StreamSettings />
 
       <DataSettings />
+
+      <QuitSettings />
     </div>
   );
 }
