@@ -46,6 +46,9 @@ export const DETAIL_QUERY = `
       ${CARD_FIELDS}
       idMal
       isAdult
+      source
+      startDate { year month day }
+      endDate { year month day }
       bannerImage
       description(asHtml: false)
       synonyms

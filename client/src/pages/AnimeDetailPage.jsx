@@ -2,12 +2,14 @@ import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useFetch } from "../hooks/useFetch.js";
 import { useLibrary } from "../hooks/useLibrary.js";
-import { displayTitle, formatScore, sizeByLength, stripHtml, timeUntil, titleCase } from "../lib/anime.js";
+import { displayTitle, formatAired, formatEpisodes, formatScore, sizeByLength, stripHtml, timeUntil, titleCase } from "../lib/anime.js";
 import { btn, btnPrimary } from "../lib/styles.js";
 import AnimeInfo from "../components/anime/AnimeInfo.jsx";
 import AnimeSection from "../components/anime/AnimeSection.jsx";
 import CharacterList from "../components/anime/CharacterList.jsx";
 import SaveButton from "../components/anime/SaveButton.jsx";
+import StoryLinks from "../components/anime/StoryLinks.jsx";
+import TrailerButton from "../components/anime/TrailerButton.jsx";
 import ErrorMessage from "../components/ui/ErrorMessage.jsx";
 import Icon from "../components/ui/Icon.jsx";
 import ReadMore from "../components/ui/ReadMore.jsx";
@@ -101,23 +103,21 @@ export default function AnimeDetailPage() {
           )}
 
           <div className="mt-5 flex flex-wrap gap-2">
-            {anime.episodeCount > 0 && (
+            {anime.episodeCount > 0 ? (
               <Link to={`/watch/${anime.id}/${startAt}`} className={`${btnPrimary} inline-flex items-center gap-1.5 px-5 py-2`}>
                 <Icon name="play" size={14} filled />
                 {resume ? `Continue · Episode ${startAt}` : "Watch now"}
               </Link>
+            ) : (
+              <button disabled className={`${btn} px-5 py-2`}>Not out yet</button>
             )}
             <SaveButton anime={anime} />
-            {anime.trailerUrl && (
-              <a href={anime.trailerUrl} target="_blank" rel="noopener noreferrer" className={`${btn} inline-flex items-center gap-1.5`}>
-                <Icon name="play" size={14} filled />
-                Trailer
-                <Icon name="external" size={13} className="text-muted" />
-              </a>
-            )}
+            {anime.trailerUrl && <TrailerButton url={anime.trailerUrl} title={title} />}
           </div>
 
-          <div className="mt-5 flex flex-wrap gap-2">
+          <ReadMore text={stripHtml(anime.description) || "No description available."} className="mt-5 max-w-3xl text-sm leading-relaxed text-text/80 2xl:max-w-4xl 2xl:text-base" />
+
+          <div className="mt-4 flex flex-wrap gap-2">
             {anime.genres.map((g) => (
               <Link
                 key={g}
@@ -128,20 +128,19 @@ export default function AnimeDetailPage() {
               </Link>
             ))}
           </div>
-
-          <ReadMore text={stripHtml(anime.description) || "No description available."} className="mt-5 max-w-3xl text-sm leading-relaxed text-text/80 2xl:max-w-4xl 2xl:text-base" />
         </div>
       </div>
 
       <div className="mt-10">
+        <StoryLinks related={anime.related} />
         <AnimeInfo
           facts={[
             ["Format", titleCase(anime.format)],
-            ["Episodes", anime.episodes],
+            ["Episodes", formatEpisodes(anime)],
             ["Duration", anime.duration && `${anime.duration} min`],
-            ["Season", anime.season && `${titleCase(anime.season)} ${anime.seasonYear}`],
+            ["Aired", formatAired(anime)],
+            ["Source", titleCase(anime.source)],
             ["Studio", anime.studios.nodes[0]?.name],
-            ["Status", titleCase(anime.status)],
           ]}
         />
       </div>
