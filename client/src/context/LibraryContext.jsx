@@ -3,7 +3,7 @@ import { api } from "../lib/api.js";
 
 export const LibraryContext = createContext(null);
 
-const EMPTY = { saved: [], recent: [], watching: [] };
+const EMPTY = { saved: [], recent: [], watching: [], lists: [] };
 
 // Only what a card needs; the server keeps this small copy so lists don't need AniList again
 const slim = (a) => ({
@@ -15,37 +15,78 @@ const slim = (a) => ({
   averageScore: a.averageScore,
 });
 
-// This profile's saved list and recently viewed anime; mount with key={profileId} like the preferences
+// This profile's lists and recently viewed anime; mount with key={profileId} like the preferences
 export function LibraryProvider({ profileId, children }) {
   const [library, setLibrary] = useState(EMPTY);
+  const [ready, setReady] = useState(false);
+  const [picking, setPicking] = useState(null); // the anime the "Save to list" pop-up is open for
   const base = `/profiles/${profileId}/library`;
 
+  const reload = useCallback(() => api(base).then(setLibrary).catch(() => {}), [base]); // the site still works if this fails
+
   useEffect(() => {
-    api(base).then(setLibrary).catch(() => {}); // the site still works if this fails to load
-  }, [base]);
+    reload().finally(() => setReady(true));
+  }, [reload]);
 
-  const savedIds = useMemo(() => new Set(library.saved.map((a) => a.id)), [library.saved]);
+  // Every anime in My List or in any of your own lists
+  const listedIds = useMemo(
+    () => new Set([...library.saved, ...library.lists.flatMap((l) => l.items)].map((a) => a.id)),
+    [library.saved, library.lists],
+  );
 
-  // Updates the screen right away, then confirms with the server (and reloads if it fails)
-  const toggleSaved = useCallback(
-    async (anime) => {
-      const adding = !savedIds.has(anime.id);
-      setLibrary((cur) => ({
-        ...cur,
-        saved: adding ? [slim(anime), ...cur.saved] : cur.saved.filter((a) => a.id !== anime.id),
-      }));
+  // Shows `guess` right away (when given), then the server's answer; a failure reloads the real state
+  const sync = useCallback(
+    async (guess, request) => {
+      if (guess) setLibrary(guess);
       try {
-        const next = adding
-          ? await api(`${base}/saved`, { method: "POST", body: slim(anime) })
-          : await api(`${base}/saved/${anime.id}`, { method: "DELETE" });
+        const next = await request();
         setLibrary(next);
-        return adding;
+        return next;
       } catch (err) {
-        api(base).then(setLibrary).catch(() => {});
+        reload();
         throw err;
       }
     },
-    [base, savedIds],
+    [reload],
+  );
+
+  // "saved" is My List; anything else is the id of one of your own lists
+  const itemsOf = (lib, listId) => (listId === "saved" ? lib.saved : lib.lists.find((l) => l.id === listId)?.items ?? []);
+  const withItems = (lib, listId, items) =>
+    listId === "saved" ? { ...lib, saved: items } : { ...lib, lists: lib.lists.map((l) => (l.id === listId ? { ...l, items } : l)) };
+
+  // Adds the anime to the list, or takes it out if it's already there; resolves to true when added
+  const toggleInList = useCallback(
+    async (listId, anime) => {
+      const adding = !itemsOf(library, listId).some((a) => a.id === anime.id);
+      const url = listId === "saved" ? `${base}/saved` : `${base}/lists/${listId}/items`;
+      await sync(
+        (cur) => withItems(cur, listId, adding ? [slim(anime), ...itemsOf(cur, listId)] : itemsOf(cur, listId).filter((a) => a.id !== anime.id)),
+        () => (adding ? api(url, { method: "POST", body: slim(anime) }) : api(`${url}/${anime.id}`, { method: "DELETE" })),
+      );
+      return adding;
+    },
+    [base, library, sync],
+  );
+
+  // Resolves to the new library; the new list is its last one. `anime` is optional: put it in the list straight away
+  const createList = useCallback(
+    (name, anime) => sync(null, () => api(`${base}/lists`, { method: "POST", body: { name, anime: anime && slim(anime) } })),
+    [base, sync],
+  );
+
+  const renameList = useCallback(
+    (listId, name) => sync(null, () => api(`${base}/lists/${listId}`, { method: "PUT", body: { name } })),
+    [base, sync],
+  );
+
+  const deleteList = useCallback(
+    (listId) =>
+      sync(
+        (cur) => ({ ...cur, lists: cur.lists.filter((l) => l.id !== listId) }),
+        () => api(`${base}/lists/${listId}`, { method: "DELETE" }),
+      ),
+    [base, sync],
   );
 
   const trackView = useCallback(
@@ -96,11 +137,15 @@ export function LibraryProvider({ profileId, children }) {
   const value = useMemo(
     () => ({
       ...library,
-      isSaved: (id) => savedIds.has(id),
+      ready,
+      picking,
+      openPicker: setPicking,
+      closePicker: () => setPicking(null),
+      isSaved: (id) => listedIds.has(id), // in My List or any of your lists
       watchingFor: (id) => library.watching.find((a) => a.id === id),
-      toggleSaved, trackView, trackWatch, clearWatching, clearRecent, clearSaved,
+      toggleInList, createList, renameList, deleteList, trackView, trackWatch, clearWatching, clearRecent, clearSaved,
     }),
-    [library, savedIds, toggleSaved, trackView, trackWatch, clearWatching, clearRecent, clearSaved],
+    [library, ready, picking, listedIds, toggleInList, createList, renameList, deleteList, trackView, trackWatch, clearWatching, clearRecent, clearSaved],
   );
 
   return <LibraryContext.Provider value={value}>{children}</LibraryContext.Provider>;

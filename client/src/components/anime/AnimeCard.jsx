@@ -1,13 +1,11 @@
 import { Link } from "react-router-dom";
 import { useLibrary } from "../../hooks/useLibrary.js";
-import { useToast } from "../../hooks/useToast.js";
 import { displayTitle, formatScore, titleCase } from "../../lib/anime.js";
 import Icon from "../ui/Icon.jsx";
 
-// `note` is a small label on the cover (e.g. "Sequel"); `to` overrides where the card links. The round button saves to My List without opening the page
+// `note` is a small label on the cover (e.g. "Sequel"); `to` overrides where the card links. The round button opens the "Save to list" pop-up without opening the page
 export default function AnimeCard({ anime, note, to }) {
-  const { isSaved, toggleSaved } = useLibrary();
-  const toast = useToast();
+  const { isSaved, openPicker } = useLibrary();
   const title = displayTitle(anime.title);
   const saved = isSaved(anime.id);
   const details = [titleCase(anime.format), anime.episodes && `${anime.episodes} eps`].filter(Boolean).join(" · ");
@@ -36,13 +34,9 @@ export default function AnimeCard({ anime, note, to }) {
       </Link>
 
       <button
-        onClick={() =>
-          toggleSaved(anime)
-            .then((added) => toast(added ? "Added to My List" : "Removed from My List"))
-            .catch((err) => toast(err.message, "error"))
-        }
-        aria-label={saved ? `Remove ${title} from My List` : `Add ${title} to My List`}
-        aria-pressed={saved}
+        onClick={() => openPicker(anime)}
+        aria-label={saved ? `Change the lists ${title} is in` : `Save ${title} to a list`}
+        aria-haspopup="dialog"
         className={`absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-white transition duration-150 active:scale-90 focus-visible:opacity-100 ${
           saved ? "bg-accent opacity-100" : "bg-black/55 opacity-0 backdrop-blur-md hover:bg-black/75 group-hover:opacity-100"
         }`}

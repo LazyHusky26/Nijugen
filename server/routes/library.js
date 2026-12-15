@@ -1,4 +1,7 @@
-import { addRecent, clearRecent, clearSaved, clearWatching, getLibrary, markWatching, removeSaved, removeWatching, saveAnime } from "../storage/library.js";
+import {
+  addRecent, addToList, clearRecent, clearSaved, clearWatching, createList, deleteList, getLibrary,
+  markWatching, removeFromList, removeSaved, removeWatching, renameList, saveAnime,
+} from "../storage/library.js";
 
 export async function get(req, { params }) {
   return Response.json(await getLibrary(params.id));
@@ -35,4 +38,26 @@ export async function unwatch(req, { params }) {
 
 export async function clearWatched(req, { params }) {
   return Response.json(await clearWatching(params.id));
+}
+
+export async function newList(req, { params }) {
+  const { name, anime } = await req.json();
+  return Response.json(await createList(params.id, name, anime), { status: 201 });
+}
+
+export async function editList(req, { params }) {
+  const { name } = await req.json();
+  return Response.json(await renameList(params.id, params.listId, name));
+}
+
+export async function removeList(req, { params }) {
+  return Response.json(await deleteList(params.id, params.listId));
+}
+
+export async function listAdd(req, { params }) {
+  return Response.json(await addToList(params.id, params.listId, await req.json()));
+}
+
+export async function listRemove(req, { params }) {
+  return Response.json(await removeFromList(params.id, params.listId, params.animeId));
 }

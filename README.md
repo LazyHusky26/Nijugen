@@ -12,6 +12,7 @@ Nijugen (虹 *niji*, rainbow + 無限 *mugen*, infinite) is the example name and
 - **Browse and search**: live suggestions in the navbar, plus filters for sort, genre (several at once, loaded from AniList), format, year, season and status. Filters live in the URL, so a search can be bookmarked.
 - **Anime page**: score, status, next-episode countdown, description, genres, prequel and sequel cards, characters, related titles, recommendations, and a trailer that plays in a pop-up.
 - **Watch page**: an embedded player, previous/next, an episode grid (split into tabs of 100 for long series), and "Track" (sub, hard sub, soft sub, dub) plus your own pickers.
+- **Lists**: a "My List" plus lists of your own, named whatever you like. Press the + on any cover and tick the lists it belongs in.
 - **Profiles**: "who's watching", no passwords. Each profile has its own list, history, preferences and theme.
 - **Themes**: colors, gradient or image backgrounds, animated effects (particles, glows, waves), a rainbow brand mark, fonts and corner radius. Build your own, import and export themes and effects as small JSON files. Dark, Light and a signature theme are included.
 - **No database**: everything you create is a JSON file in the `data/` folder.

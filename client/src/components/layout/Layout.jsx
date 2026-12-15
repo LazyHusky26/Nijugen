@@ -1,8 +1,10 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { useTheme } from "../../hooks/useTheme.js";
+import { useLibrary } from "../../hooks/useLibrary.js";
 import { usePreferences } from "../../hooks/usePreferences.js";
 import BackgroundEffects from "../effects/BackgroundEffects.jsx";
+import ListPicker from "../lists/ListPicker.jsx";
 import { PAGE_WIDTH } from "../../lib/styles.js";
 import Footer from "./Footer.jsx";
 import Navbar from "./Navbar.jsx";
@@ -12,6 +14,7 @@ export default function Layout() {
   const { pathname, hash } = useLocation();
   const { theme } = useTheme();
   const { prefs } = usePreferences();
+  const { picking, closePicker } = useLibrary();
   // No effects over the video page, so nothing competes with the player
   const showEffects = prefs.effects && !pathname.startsWith("/watch") && (prefs.effectsScope === "all" || pathname === "/");
 
@@ -37,6 +40,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      {picking && <ListPicker anime={picking} onClose={closePicker} />}
     </>
   );
 }

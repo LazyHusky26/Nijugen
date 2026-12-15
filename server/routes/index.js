@@ -37,6 +37,12 @@ export const matchRoute = createRouter([
   { method: "POST", path: "/api/profiles/:id/library/recent", handler: library.view },
   { method: "DELETE", path: "/api/profiles/:id/library/recent", handler: library.clearViews },
 
+  { method: "POST", path: "/api/profiles/:id/library/lists", handler: library.newList },
+  { method: "PUT", path: "/api/profiles/:id/library/lists/:listId", handler: library.editList },
+  { method: "DELETE", path: "/api/profiles/:id/library/lists/:listId", handler: library.removeList },
+  { method: "POST", path: "/api/profiles/:id/library/lists/:listId/items", handler: library.listAdd },
+  { method: "DELETE", path: "/api/profiles/:id/library/lists/:listId/items/:animeId", handler: library.listRemove },
+
   { method: "POST", path: "/api/profiles/:id/library/watching", handler: library.watch },
   { method: "DELETE", path: "/api/profiles/:id/library/watching", handler: library.clearWatched },
   { method: "DELETE", path: "/api/profiles/:id/library/watching/:animeId", handler: library.unwatch },

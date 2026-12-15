@@ -34,7 +34,7 @@ function ProfileGate() {
               <Route path="/search" element={<SearchPage />} />
               <Route path="/anime/:id" element={<AnimeDetailPage />} />
               <Route path="/watch/:id/:episode" element={<WatchPage />} />
-              <Route path="/list" element={<MyListPage />} />
+              <Route path="/list/:listId?" element={<MyListPage />} />
               <Route path="/theme" element={<ThemesPage />} />
               <Route path="/settings" element={<SettingsPage />} />
               <Route path="*" element={<NotFoundPage />} />
