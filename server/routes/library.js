@@ -1,7 +1,26 @@
+import { getAnime } from "../services/anilist/index.js";
+import { recordEpisode } from "../storage/activity.js";
 import {
   addRecent, addToList, clearRecent, clearSaved, clearWatching, createList, deleteList, getLibrary,
-  markWatching, removeFromList, removeSaved, removeWatching, renameList, saveAnime,
+  markWatching, removeFromList, removeSaved, removeWatching, renameList, saveAnime, toSnapshot,
 } from "../storage/library.js";
+
+// A newly opened episode goes into the activity record with the anime's genres and length. They're looked up here,
+// not taken from the page. If AniList can't be reached the episode still counts, just without them
+async function logEpisode(profileId, anime) {
+  try {
+    let meta = { genres: [], minutes: null };
+    try {
+      const full = await getAnime(anime.id);
+      meta = { genres: full.genres, minutes: full.duration };
+    } catch (err) {
+      console.error("Activity: couldn't look up the anime:", err.message);
+    }
+    await recordEpisode(profileId, toSnapshot(anime), meta);
+  } catch (err) {
+    console.error("Activity: couldn't record the episode:", err.message);
+  }
+}
 
 export async function get(req, { params }) {
   return Response.json(await getLibrary(params.id));
@@ -29,7 +48,9 @@ export async function clearViews(req, { params }) {
 
 export async function watch(req, { params }) {
   const { anime, episode } = await req.json();
-  return Response.json(await markWatching(params.id, anime, episode));
+  const { library, fresh } = await markWatching(params.id, anime, episode);
+  if (fresh) logEpisode(params.id, anime); // not awaited: the answer shouldn't wait for AniList
+  return Response.json(library);
 }
 
 export async function unwatch(req, { params }) {

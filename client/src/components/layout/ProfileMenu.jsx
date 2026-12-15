@@ -43,6 +43,7 @@ export default function ProfileMenu() {
             </div>
           </div>
           <div className="my-1 h-px bg-text/10" />
+          <Link to="/profile" className={itemClass}><Icon name="user" className="text-muted" />Profile</Link>
           <Link to="/list" className={itemClass}><Icon name="bookmark" className="text-muted" />My List</Link>
           <Link to="/theme" className={itemClass}><Icon name="drop" className="text-muted" />Theme</Link>
           <Link to="/settings" className={itemClass}><Icon name="sliders" className="text-muted" />Settings</Link>

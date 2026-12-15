@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLibrary } from "../../hooks/useLibrary.js";
 import { useProfile } from "../../hooks/useProfile.js";
 import { useToast } from "../../hooks/useToast.js";
+import { api } from "../../lib/api.js";
 import { btn, btnDanger } from "../../lib/styles.js";
 import ConfirmDialog from "../ui/ConfirmDialog.jsx";
 import { SettingRow, SettingsCard } from "./SettingsCard.jsx";
@@ -22,6 +23,12 @@ export default function DataSettings() {
       confirmLabel: "Clear list",
       onConfirm: run(clearSaved, "My List cleared"),
     },
+    activity: {
+      title: "Reset activity stats?",
+      message: "This clears the episode counts, genres, streaks and charts on your profile page. Your lists and watch history stay.",
+      confirmLabel: "Reset stats",
+      onConfirm: run(() => api(`/api/profiles/${activeProfile.id}/activity`, { method: "DELETE" }), "Activity stats reset"),
+    },
     profile: {
       title: `Delete ${activeProfile.name}?`,
       message: "This removes the profile with its My List, history, settings and themes choice. It can't be undone.",
@@ -40,6 +47,9 @@ export default function DataSettings() {
       </SettingRow>
       <SettingRow title="My List" description={saved.length ? `${saved.length} saved anime.` : "Nothing saved."} disabled={!saved.length}>
         <button onClick={() => setAsking("list")} disabled={!saved.length} className={btn}>Clear</button>
+      </SettingRow>
+      <SettingRow title="Activity stats" description="The numbers on your profile page: episodes, genres and streaks.">
+        <button onClick={() => setAsking("activity")} className={btn}>Reset</button>
       </SettingRow>
       <SettingRow title="Delete this profile" description="Removes it and everything saved under it.">
         <button onClick={() => setAsking("profile")} className={btnDanger}>Delete</button>

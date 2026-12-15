@@ -15,6 +15,7 @@ import WatchPage from "./pages/WatchPage.jsx";
 import MyListPage from "./pages/MyListPage.jsx";
 import ThemesPage from "./pages/ThemesPage.jsx";
 import SettingsPage from "./pages/SettingsPage.jsx";
+import ProfilePage from "./pages/ProfilePage.jsx";
 import ProfilePickerPage from "./pages/ProfilePickerPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 
@@ -39,6 +40,7 @@ function ProfileGate() {
               <Route path="/watch/:id/:episode" element={<WatchPage />} />
               <Route path="/list/:listId?" element={<MyListPage />} />
               <Route path="/theme" element={<ThemesPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
               <Route path="/settings" element={<SettingsPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>

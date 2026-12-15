@@ -9,6 +9,7 @@ import * as themes from "./themes.js";
 import * as uploads from "./uploads.js";
 import * as effects from "./effects.js";
 import * as stream from "./stream.js";
+import * as stats from "./stats.js";
 import { quit } from "./quit.js";
 
 // Every API endpoint is listed here; ":id" parts become params for the handler
@@ -29,6 +30,9 @@ export const matchRoute = createRouter([
   { method: "PUT", path: "/api/profiles/:id/theme", handler: themes.setActive },
   { path: "/api/profiles/:id/preferences", handler: preferences.get },
   { method: "PUT", path: "/api/profiles/:id/preferences", handler: preferences.update },
+
+  { path: "/api/profiles/:id/stats", handler: stats.get },
+  { method: "DELETE", path: "/api/profiles/:id/activity", handler: stats.reset },
 
   { path: "/api/profiles/:id/library", handler: library.get },
   { method: "POST", path: "/api/profiles/:id/library/saved", handler: library.save },

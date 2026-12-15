@@ -1,6 +1,7 @@
 import { readdir } from "node:fs/promises";
 import { HttpError } from "../lib/errors.js";
 import { dataPath, readJson, writeJson, removeDir } from "./files.js";
+import { UPLOAD_NAME, uploadPath } from "./uploads.js";
 
 const ID_PATTERN = /^[a-f0-9-]{36}$/;
 const COLOR_PATTERN = /^#[0-9a-f]{6}$/i;
@@ -39,11 +40,19 @@ function validColor(color) {
   return color;
 }
 
+// The profile picture is an uploaded image (see storage/uploads.js) or null for the colored initial
+async function validAvatar(file) {
+  if (file === null) return null;
+  if (typeof file !== "string" || !UPLOAD_NAME.test(file)) throw new HttpError(400, "Invalid picture");
+  if (!(await Bun.file(uploadPath(file)).exists())) throw new HttpError(400, "That picture wasn't found");
+  return file;
+}
+
 export async function createProfile({ name, color }) {
   const trimmed = validName(name);
   validColor(color);
 
-  const profile = { id: crypto.randomUUID(), name: trimmed, color, createdAt: new Date().toISOString() };
+  const profile = { id: crypto.randomUUID(), name: trimmed, color, avatar: null, createdAt: new Date().toISOString() };
   await writeJson(profileFile(profile.id), profile);
   return profile;
 }
@@ -57,11 +66,12 @@ export async function updateProfile(id, patch) {
   return next;
 }
 
-// Changes the name and/or color only; anything else in the body is ignored
+// Changes the name, color and/or picture only; anything else in the body is ignored
 export async function editProfile(id, body) {
   const patch = {};
   if (body && "name" in body) patch.name = validName(body.name);
   if (body && "color" in body) patch.color = validColor(body.color);
+  if (body && "avatar" in body) patch.avatar = await validAvatar(body.avatar);
   return updateProfile(id, patch);
 }
 

@@ -95,15 +95,19 @@ export const clearRecent = (profileId) =>
     library.recent = [];
   });
 
-// Opening an episode: the anime moves to the front of "Continue watching", remembering the episode and which ones you've opened
-export const markWatching = (profileId, input, episode) => {
+// Opening an episode: the anime moves to the front of "Continue watching", remembering the episode and which ones you've opened.
+// Resolves to { library, fresh }; fresh is true when this episode hadn't been opened before (the stats count only those)
+export const markWatching = async (profileId, input, episode) => {
   const anime = toSnapshot(input);
   if (!Number.isInteger(episode) || episode < 1 || episode > 99999) throw new HttpError(400, "episode must be a positive whole number");
-  return change(profileId, (library) => {
+  let fresh = false;
+  const library = await change(profileId, (library) => {
     const before = library.watching.find((a) => a.id === anime.id);
+    fresh = !before?.seen?.includes(episode);
     const seen = [...new Set([...(before?.seen ?? []), episode])].sort((a, b) => a - b).slice(-MAX_SEEN);
     library.watching = [{ ...anime, episode, seen }, ...library.watching.filter((a) => a.id !== anime.id)].slice(0, MAX_WATCHING);
   });
+  return { library, fresh };
 };
 
 export const removeWatching = (profileId, animeId) =>

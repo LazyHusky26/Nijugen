@@ -99,11 +99,12 @@ export async function createTheme({ name, theme }) {
   return { ...created, builtIn: false };
 }
 
-// Deletes an uploaded background once no theme uses it anymore
-async function removeImageIfUnused(image) {
+// Deletes an uploaded image once nothing uses it anymore: no theme background and no profile picture
+export async function removeImageIfUnused(image) {
   if (!image) return;
-  const themes = await listThemes();
-  if (!themes.some((t) => t.theme.background.image === image)) await removeFile(uploadPath(image));
+  const [themes, profiles] = await Promise.all([listThemes(), listProfiles()]);
+  const used = themes.some((t) => t.theme.background.image === image) || profiles.some((p) => p.avatar === image);
+  if (!used) await removeFile(uploadPath(image));
 }
 
 export async function updateTheme(id, { name, theme }) {

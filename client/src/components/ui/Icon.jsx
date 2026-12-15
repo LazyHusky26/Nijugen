@@ -17,6 +17,8 @@ const PATHS = {
   star: <path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z" />,
   play: <path d="M8 5l11 7-11 7z" />,
   pencil: <path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z" />,
+  user: <><circle cx="12" cy="8" r="3.8" /><path d="M4.5 20c1.2-3.7 4-5.5 7.5-5.5s6.3 1.8 7.5 5.5" /></>,
+  camera: <><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.2-2h5.6L16 7h2.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z" /><circle cx="12" cy="13" r="3.2" /></>,
 };
 
 export default function Icon({ name, size = 18, className = "", filled = false }) {
