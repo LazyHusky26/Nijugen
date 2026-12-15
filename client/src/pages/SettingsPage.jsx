@@ -28,6 +28,9 @@ export default function SettingsPage() {
         <SettingRow title="Theme" description="Colors, background, fonts and effects.">
           <Link to="/theme" className={`${btn} inline-block`}>Open themes</Link>
         </SettingRow>
+        <SettingRow title="Startup animation" description="Play the logo animation when you open the site or switch profiles.">
+          <Switch label="Startup animation" checked={prefs.startupAnimation} onChange={(startupAnimation) => update({ startupAnimation })} />
+        </SettingRow>
         <SettingRow title="Background effects" description="Show the animated effect from your theme.">
           <Switch label="Background effects" checked={prefs.effects} onChange={(effects) => update({ effects })} />
         </SettingRow>

@@ -5,6 +5,7 @@ import { ThemeProvider } from "./context/ThemeContext.jsx";
 import { PreferencesProvider } from "./context/PreferencesContext.jsx";
 import { LibraryProvider } from "./context/LibraryContext.jsx";
 import { useProfile } from "./hooks/useProfile.js";
+import StartupSplash from "./components/brand/StartupSplash.jsx";
 import Layout from "./components/layout/Layout.jsx";
 import Loading from "./components/ui/Loading.jsx";
 import HomePage from "./pages/HomePage.jsx";
@@ -28,6 +29,8 @@ function ProfileGate() {
     <PreferencesProvider key={activeProfile.id} profileId={activeProfile.id}>
       <ThemeProvider profileId={activeProfile.id}>
         <LibraryProvider profileId={activeProfile.id}>
+          {/* Plays each time a profile is entered; the site loads underneath it */}
+          <StartupSplash />
           <Routes>
             <Route element={<Layout />}>
               <Route path="/" element={<HomePage />} />

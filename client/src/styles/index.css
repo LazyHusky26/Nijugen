@@ -104,12 +104,18 @@ option { background: var(--nj-surface); color: var(--nj-text); }
 @keyframes nj-slide-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
 @keyframes nj-slide-out { to { opacity: 0; transform: translateX(16px); } }
 @keyframes nj-drain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+/* Startup: the logo reveals top to bottom, the name left to right, then the whole screen fades away */
+@keyframes nj-splash-logo { from { opacity: 0; transform: translateY(6px); clip-path: inset(-4px -4px 100% -4px); } to { opacity: 1; transform: none; clip-path: inset(-4px); } }
+@keyframes nj-splash-name { from { opacity: 0; clip-path: inset(-0.5em 100% -0.5em -0.5em); } to { opacity: 1; clip-path: inset(-0.5em); } }
 
 .nj-enter { animation: nj-rise 0.22s ease-out; }
 .nj-slide-up { animation: nj-rise 0.25s ease-out; }
 .nj-toast-in { animation: nj-slide-in 0.2s ease-out; }
 .nj-toast-out { animation: nj-slide-out 0.16s ease-in forwards; }
 .nj-drain { animation: nj-drain linear forwards; }
+.nj-splash-logo { animation: nj-splash-logo 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.nj-splash-name { animation: nj-splash-name 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both; }
+.nj-splash[data-leaving] { animation: nj-fade-out 0.35s ease-in forwards; pointer-events: none; }
 
 .nj-no-scrollbar { scrollbar-width: none; }
 .nj-no-scrollbar::-webkit-scrollbar { display: none; }

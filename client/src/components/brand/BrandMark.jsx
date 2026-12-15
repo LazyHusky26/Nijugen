@@ -14,7 +14,8 @@ let measured = null;
 // The artwork's real edges (files usually have empty margin around it), measured once in the browser
 function artBox() {
   if (measured) return measured;
-  if (typeof document === "undefined") return { x: FILE_BOX[0], y: FILE_BOX[1], width: FILE_BOX[2], height: FILE_BOX[3] };
+  const whole = { x: FILE_BOX[0], y: FILE_BOX[1], width: FILE_BOX[2], height: FILE_BOX[3] };
+  if (typeof document === "undefined") return whole;
 
   const NS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(NS, "svg");
@@ -29,6 +30,7 @@ function artBox() {
   document.body.appendChild(svg);
   const { x, y, width, height } = group.getBBox();
   svg.remove();
+  if (!(width > 0 && height > 0)) return whole; // couldn't measure: show the whole file rather than nothing
 
   const pad = Math.max(width, height) * 0.02; // keeps the soft edge of the shapes from being clipped
   measured = { x: x - pad, y: y - pad, width: width + pad * 2, height: height + pad * 2 };

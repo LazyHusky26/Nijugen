@@ -3,7 +3,7 @@ import { isChoiceName, PARAM_KEY } from "../services/stream.js";
 import { dataPath, readJson, writeJson } from "./files.js";
 import { getProfile } from "./profiles.js";
 
-const DEFAULTS = { effects: true, effectsQuality: "high", effectsScope: "all", streamChoices: {}, paramChoices: {} };
+const DEFAULTS = { effects: true, effectsQuality: "high", effectsScope: "all", startupAnimation: true, streamChoices: {}, paramChoices: {} };
 const QUALITIES = ["high", "low"];
 const SCOPES = ["home", "all"]; // which pages show the background effect (default: every page)
 
@@ -22,6 +22,10 @@ export async function updatePreferences(profileId, patch) {
   if ("effects" in patch) {
     if (typeof patch.effects !== "boolean") throw new HttpError(400, "effects must be true or false");
     next.effects = patch.effects;
+  }
+  if ("startupAnimation" in patch) {
+    if (typeof patch.startupAnimation !== "boolean") throw new HttpError(400, "startupAnimation must be true or false");
+    next.startupAnimation = patch.startupAnimation;
   }
   if ("effectsQuality" in patch) {
     if (!QUALITIES.includes(patch.effectsQuality)) throw new HttpError(400, `effectsQuality must be one of ${QUALITIES.join(", ")}`);
