@@ -27,7 +27,7 @@ export default function DataSettings() {
       title: "Reset activity stats?",
       message: "This clears the episode counts, genres, streaks and charts on your profile page. Your lists and watch history stay.",
       confirmLabel: "Reset stats",
-      onConfirm: run(() => api(`/api/profiles/${activeProfile.id}/activity`, { method: "DELETE" }), "Activity stats reset"),
+      onConfirm: run(() => api(`/profiles/${activeProfile.id}/activity`, { method: "DELETE" }), "Activity stats reset"),
     },
     profile: {
       title: `Delete ${activeProfile.name}?`,

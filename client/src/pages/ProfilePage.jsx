@@ -35,7 +35,7 @@ function Card({ title, children }) {
 export default function ProfilePage() {
   const { activeProfile } = useProfile();
   const [period, setPeriod] = useState("week");
-  const { data: stats, loading, error } = useFetch(`/api/profiles/${activeProfile.id}/stats?period=${period}`);
+  const { data: stats, loading, error } = useFetch(`/profiles/${activeProfile.id}/stats?period=${period}`);
 
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-5">
@@ -50,7 +50,7 @@ export default function ProfilePage() {
       {error ? (
         <div role="alert" className="nj-glass rounded-2xl p-6 text-center">
           <p className="font-semibold">Couldn't load your activity</p>
-          <p className="mt-1 text-sm text-muted">{error.message}. If you just updated Nijugen, restart it and refresh this page.</p>
+          <p className="mt-1 text-sm text-muted">{error.message}. Try refreshing the page.</p>
         </div>
       ) : !stats ? (
         <p role="status" className="py-10 text-center text-sm text-muted">Loading…</p>
