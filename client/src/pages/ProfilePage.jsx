@@ -14,9 +14,9 @@ const PERIOD_NAME = { week: "this week", month: "this month", year: "this year" 
 
 function Tile({ label, value, hint }) {
   return (
-    <div className="nj-glass rounded-2xl p-4">
-      <p className="text-xs text-muted">{label}</p>
-      <p className="mt-1 text-2xl font-bold tabular-nums">{value}</p>
+    <div className="nj-glass rounded-2xl p-4 md:p-5">
+      <p className="text-xs font-medium text-muted">{label}</p>
+      <p className="mt-1.5 text-3xl font-extrabold tabular-nums tracking-tight">{value}</p>
       {hint && <p className="mt-0.5 text-xs text-muted">{hint}</p>}
     </div>
   );
@@ -25,7 +25,7 @@ function Tile({ label, value, hint }) {
 function Card({ title, children }) {
   return (
     <section className="nj-glass rounded-2xl p-5">
-      <h2 className="mb-4 text-sm font-semibold">{title}</h2>
+      <h2 className="mb-5 text-base font-bold">{title}</h2>
       {children}
     </section>
   );

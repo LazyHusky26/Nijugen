@@ -42,8 +42,14 @@ export default function ProfileHeader() {
     updateProfile(activeProfile.id, { avatar: null }).then(() => toast("Photo removed")).catch((err) => toast(err.message, "error"));
 
   return (
-    <section className="nj-glass rounded-2xl p-5 md:p-6">
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+    <section className="nj-glass relative overflow-hidden rounded-2xl p-5 md:p-7">
+      {/* A soft wash of the chosen color, so the color picker has a visible effect */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 opacity-30 transition-colors duration-300"
+        style={{ backgroundImage: `linear-gradient(180deg, ${color}, transparent)` }}
+      />
+      <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
         <div className="relative flex-none self-start">
           <ProfileAvatar profile={{ ...activeProfile, name, color }} size="h-28 w-28 text-5xl shadow-xl shadow-black/30 transition-colors duration-200" />
           <button
@@ -69,7 +75,7 @@ export default function ProfileHeader() {
 
         <form onSubmit={saveDetails} className="flex min-w-0 flex-1 flex-col gap-3">
           <input value={name} onChange={(e) => setName(e.target.value)} maxLength={24} aria-label="Profile name" className={`${inputClass} max-w-sm text-base font-semibold`} />
-          <div className="flex justify-start"><ColorPicker value={color} onChange={setColor} /></div>
+          <ColorPicker value={color} onChange={setColor} className="justify-start" />
           <div className="flex flex-wrap items-center gap-2">
             <button type="submit" disabled={!dirty || !name.trim() || busy} className={`${btnPrimary} px-4 py-2`}>Save</button>
             {activeProfile.avatar && <button type="button" onClick={removePhoto} className={`${btn} px-4 py-2`}>Remove photo</button>}
