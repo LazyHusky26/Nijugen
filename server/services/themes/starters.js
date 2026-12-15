@@ -18,7 +18,7 @@ export const STARTER_THEMES = [
         ],
       },
       // Every letter of "Nijugen" gets its own color along the spectrum
-      brand: { colors: ["#ff5d73", "#ff9f43", "#ffd84d", "#34d399", "#38bdf8", "#3b82f6"], line: true, logo: "spectrum", wordmark: "letters" },
+      brand: { colors: ["#ff5d73", "#ff9f43", "#ffd84d", "#34d399", "#38bdf8", "#3b82f6"], line: true, logo: "spectrum", logoColor: "#ffffff", wordmark: "letters" },
       font: "rounded",
       radius: 14,
     },

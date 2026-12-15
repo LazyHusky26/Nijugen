@@ -10,7 +10,7 @@ function Thumbnail({ brand }) {
   return (
     <div className="p-2">
       <div className="nj-glass relative flex items-center gap-1.5 overflow-hidden rounded-md px-1.5 py-1">
-        <BrandMark brand={brand} size={13} />
+        <BrandMark brand={brand} size={16} />
         <span className="h-2 flex-1 rounded bg-text/10" />
         <span className="h-2.5 w-2.5 rounded-full bg-accent" />
         <span className="nj-rainbow-bg nj-brand-line absolute inset-x-0 bottom-0 h-px" />

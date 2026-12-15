@@ -9,7 +9,7 @@ export default function Logo() {
 
   return (
     <Link to="/" className="group flex items-center gap-2 rounded-lg px-1.5 py-1" aria-label="Nijugen home">
-      <BrandMark brand={theme.brand} />
+      <BrandMark brand={theme.brand} size={30} />
       <Wordmark brand={theme.brand} className="text-lg font-semibold tracking-tight" />
     </Link>
   );

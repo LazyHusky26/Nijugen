@@ -1,8 +1,8 @@
 const background = { type: "solid", from: "#0f0f14", to: "#1a1a24", angle: 180, image: null, overlay: 40, blur: 0, position: "center" };
 // The brand: a spectrum (2-8 colors) behind the logo mark, the navbar line and other touches. Dark and Light are plain on purpose
 // (one color, no navbar line); the rainbow look belongs to the "Nijugen" starter theme and to anyone who builds their own.
-// logo: spectrum|accent|text; wordmark (the "Nijugen" text): text|accent|spectrum|letters
-const plainBrand = (accent) => ({ colors: [accent, accent], line: false, logo: "accent", wordmark: "text" });
+// logo: spectrum|accent|text|color (logoColor is the color for "color"); wordmark (the "Nijugen" text): text|accent|spectrum|letters
+const plainBrand = (accent) => ({ colors: [accent, accent], line: false, logo: "accent", logoColor: accent, wordmark: "text" });
 const effect = { preset: "none", amount: 100, speed: 100, size: 100, color: null, overlay: false, layers: [] };
 
 // The only built-in themes; users build everything else themselves

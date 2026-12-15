@@ -10,7 +10,7 @@ const EFFECT_PRESETS = ["none", "sakura", "snow", "fire", "custom"]; // keep in 
 const ANCHORS = ["top", "middle", "bottom"];
 const SHAPES = ["petal", "dot", "streak", "glow"];
 const MAX_LAYERS = 3;
-const LOGOS = ["spectrum", "accent", "text"];
+const LOGOS = ["spectrum", "accent", "text", "color"];
 const WORDMARKS = ["text", "accent", "spectrum", "letters"];
 const COLOR_KEYS = ["bg", "surface", "text", "muted", "accent"];
 
@@ -107,7 +107,13 @@ function validateBrand(input) {
   const brand = { ...DEFAULT_THEME.brand, ...(input && typeof input === "object" ? input : {}) };
   if (!LOGOS.includes(brand.logo)) throw bad(`brand.logo must be one of ${LOGOS.join(", ")}`);
   if (!WORDMARKS.includes(brand.wordmark)) throw bad(`brand.wordmark must be one of ${WORDMARKS.join(", ")}`);
-  return { colors: spectrum(brand.colors), line: bool(brand.line, "brand.line"), logo: brand.logo, wordmark: brand.wordmark };
+  return {
+    colors: spectrum(brand.colors),
+    line: bool(brand.line, "brand.line"),
+    logo: brand.logo,
+    logoColor: hex(brand.logoColor, "brand.logoColor"),
+    wordmark: brand.wordmark,
+  };
 }
 
 export function validateTheme(input) {

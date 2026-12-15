@@ -1,6 +1,6 @@
 // Helpers for a theme's `brand` (the spectrum behind the logo, navbar line and other rainbow touches)
 // Plain (what Dark gives): no rainbow anywhere; used only if a theme arrives without a brand
-export const DEFAULT_BRAND = { colors: ["#3b82f6", "#3b82f6"], line: false, logo: "accent", wordmark: "text" };
+export const DEFAULT_BRAND = { colors: ["#3b82f6", "#3b82f6"], line: false, logo: "accent", logoColor: "#3b82f6", wordmark: "text" };
 
 // The full rainbow look, one click away in the Brand editor
 export const RAINBOW_BRAND = {

@@ -25,7 +25,7 @@ export default function PreviewHome({ covers, brand }) {
     <div className="px-3 pb-4 pt-3">
       <div className="nj-glass relative flex items-center gap-3 overflow-hidden rounded-lg px-3 py-2">
         <span className="flex items-center gap-1.5">
-          <BrandMark brand={brand} size={16} />
+          <BrandMark brand={brand} size={20} />
           <Wordmark brand={brand} className="text-xs font-semibold tracking-tight" />
         </span>
         <span className="text-[10px] text-muted">Browse</span>
