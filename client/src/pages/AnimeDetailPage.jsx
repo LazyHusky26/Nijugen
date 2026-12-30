@@ -7,6 +7,7 @@ import { btn, btnPrimary } from "../lib/styles.js";
 import AnimeInfo from "../components/anime/AnimeInfo.jsx";
 import AnimeSection from "../components/anime/AnimeSection.jsx";
 import CharacterList from "../components/anime/CharacterList.jsx";
+import EpisodeList from "../components/anime/EpisodeList.jsx";
 import SaveButton from "../components/anime/SaveButton.jsx";
 import StoryLinks from "../components/anime/StoryLinks.jsx";
 import TrailerButton from "../components/anime/TrailerButton.jsx";
@@ -132,6 +133,7 @@ export default function AnimeDetailPage() {
       </div>
 
       <div className="mt-10">
+        <EpisodeList anime={anime} />
         <StoryLinks related={anime.related} />
         <AnimeInfo
           facts={[
